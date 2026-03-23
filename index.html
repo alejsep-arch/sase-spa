@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sa&amp;Se Spa</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
+<style>
+:root{--p:#1a3a5c;--s:#c8a840;--g:#27ae60;--r:#e74c3c;--bg:#f0f4f8;--w:#fff;--gr:#6c757d;--lt:#e8ecf0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.scr{display:none;min-height:100vh;flex-direction:column;}
+.scr.active{display:flex;}
+#landing{background:linear-gradient(160deg,#0a1929 0%,#1a3a5c 55%,#0a1929 100%);color:#fff;overflow-y:auto;min-height:100vh;flex-direction:column;}
+.land-hero{padding:32px 18px 22px;text-align:center;}
+.llogo{width:86px;height:86px;margin:0 auto 13px;background:linear-gradient(135deg,var(--s),#e8c84a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:var(--p);}
+.lh1{font-size:32px;font-weight:900;color:var(--s);letter-spacing:2px;}
+.lsub{font-size:14px;letter-spacing:6px;color:rgba(255,255,255,.82);margin-top:2px;}
+.ltag{font-size:10px;color:rgba(255,255,255,.48);letter-spacing:2px;margin-top:3px;}
+.lline{width:48px;height:3px;background:var(--s);margin:12px auto;border-radius:2px;}
+.ldesc{font-size:12px;color:rgba(255,255,255,.72);max-width:310px;margin:0 auto 20px;line-height:1.65;}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;padding:12px 16px;background:rgba(200,168,64,.09);gap:8px;}
+.stat{text-align:center;}
+.stat-n{font-size:20px;font-weight:900;color:var(--s);}
+.stat-l{font-size:9px;color:rgba(255,255,255,.62);}
+.lservs{padding:16px 18px;}
+.lservs h2{text-align:center;font-size:17px;font-weight:800;color:var(--s);margin-bottom:5px;}
+.lservs .li{text-align:center;font-size:11px;color:rgba(255,255,255,.68);margin-bottom:15px;line-height:1.6;}
+.sitem{background:rgba(255,255,255,.06);border:1px solid rgba(200,168,64,.18);border-radius:12px;padding:13px;margin-bottom:10px;}
+.sitem .si{font-size:26px;margin-bottom:5px;}
+.sitem h3{font-size:13px;font-weight:700;color:var(--s);margin-bottom:4px;}
+.sitem p{font-size:11px;color:rgba(255,255,255,.73);line-height:1.58;}
+.stag{display:inline-block;background:rgba(200,168,64,.18);color:var(--s);border-radius:18px;padding:2px 9px;font-size:9px;font-weight:600;margin-top:6px;}
+.lcta{padding:18px;text-align:center;background:rgba(0,0,0,.18);}
+.lcta h3{font-size:15px;font-weight:700;color:var(--s);margin-bottom:5px;}
+.lcta p{font-size:11px;color:rgba(255,255,255,.68);margin-bottom:15px;line-height:1.58;}
+.btn-l{display:block;width:100%;padding:13px;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:9px;}
+.btn-lp{background:linear-gradient(135deg,var(--s),#e8c84a);color:var(--p);}
+.btn-ls{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.18);}
+#login{background:linear-gradient(150deg,#0d2137,#1a3a5c);align-items:center;justify-content:center;padding:20px;}
+.lbox{background:var(--w);border-radius:17px;padding:24px;width:100%;max-width:340px;}
+.lbox .blogo{width:64px;height:64px;margin:0 auto 11px;background:linear-gradient(135deg,var(--s),#e8c84a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--p);}
+.lbox h2{text-align:center;color:var(--p);font-size:17px;font-weight:800;margin-bottom:3px;}
+.lbox p{text-align:center;color:var(--gr);font-size:11px;margin-bottom:16px;}
+.inp{width:100%;border:2px solid var(--lt);border-radius:8px;padding:10px 12px;font-size:13px;outline:none;font-family:inherit;margin-bottom:9px;}
+.inp:focus{border-color:var(--p);}
+.lerr{color:var(--r);font-size:11px;text-align:center;margin-bottom:7px;display:none;}
+.btn-login{width:100%;padding:12px;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;}
+.bl-p{background:var(--p);color:#fff;margin-bottom:7px;}
+.bl-g{background:linear-gradient(135deg,var(--s),#e8c84a);color:var(--p);}
+.divdr{text-align:center;color:var(--gr);font-size:10px;margin:10px 0;position:relative;}
+.divdr::before,.divdr::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--lt);}
+.divdr::before{left:0;}.divdr::after{right:0;}
+.tb{background:var(--p);color:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;flex-shrink:0;}
+.tbl{display:flex;align-items:center;gap:7px;}
+.ml{width:28px;height:28px;background:var(--s);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--p);font-size:11px;flex-shrink:0;}
+.tbl span{font-weight:700;font-size:13px;color:var(--s);}
+.bkb{background:rgba(255,255,255,.15);border:none;color:#fff;padding:5px 10px;border-radius:13px;cursor:pointer;font-size:11px;}
+.mhdr{background:linear-gradient(135deg,var(--p),#2a5a8c);padding:14px 12px 22px;text-align:center;color:#fff;flex-shrink:0;}
+.mhdr h2{font-size:14px;font-weight:700;}
+.mhdr p{font-size:10px;color:rgba(255,255,255,.68);margin-top:2px;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px;margin-top:-12px;overflow-y:auto;}
+.mc{background:var(--w);border-radius:11px;padding:12px 9px;text-align:center;cursor:pointer;box-shadow:0 3px 11px rgba(0,0,0,.09);border-top:4px solid #ccc;}
+.mc .ico{font-size:27px;margin-bottom:4px;}
+.mc h3{font-size:11px;font-weight:700;color:var(--p);}
+.mc p{font-size:9px;color:var(--gr);margin-top:2px;}
+.ca{flex:1;overflow-y:auto;padding:11px;}
+.note{background:rgba(46,125,50,.1);border:1px solid rgba(46,125,50,.3);border-radius:7px;padding:7px 11px;font-size:10px;color:#2e7d32;margin-bottom:10px;}
+.card{background:var(--w);border-radius:12px;padding:13px;box-shadow:0 3px 11px rgba(0,0,0,.09);margin-bottom:10px;}
+.card h3{color:var(--p);font-size:12px;font-weight:700;margin-bottom:8px;}
+.card h4{color:var(--p);font-size:11px;font-weight:700;margin:7px 0 5px;}
+.fg{margin-bottom:8px;}
+.fg label{display:block;font-size:9px;font-weight:700;color:var(--p);margin-bottom:3px;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{width:100%;border:2px solid var(--lt);border-radius:7px;padding:7px 10px;font-size:12px;outline:none;font-family:inherit;background:#fff;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--p);}
+.fg textarea{resize:none;min-height:52px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+.btn-p{width:100%;padding:10px;border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;margin-top:3px;}
+.bpr{background:var(--p);color:#fff;}
+.bps{background:linear-gradient(135deg,var(--s),#e8c84a);color:var(--p);}
+.bpg{background:linear-gradient(135deg,var(--g),#1e8449);color:#fff;}
+.bpw{background:#25d366;color:#fff;}
+.ibox{background:rgba(26,58,92,.06);border-radius:7px;padding:8px;font-size:10px;color:var(--p);margin-bottom:8px;}
+.zpick{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px;}
+.zpb{border:2px solid var(--lt);border-radius:8px;padding:7px 4px;text-align:center;cursor:pointer;background:var(--w);}
+.zpb.sel{color:#fff;border-color:transparent;}
+.zpb .zid{font-size:11px;font-weight:900;}
+.zpb .zci{font-size:9px;opacity:.82;}
+.zbadge{border-radius:8px;padding:9px;font-size:11px;color:#fff;margin-bottom:9px;display:none;}
+.stabs{display:flex;background:var(--w);border-radius:9px;overflow:hidden;margin-bottom:9px;box-shadow:0 2px 6px rgba(0,0,0,.07);}
+.stab{flex:1;padding:8px 2px;border:none;background:transparent;font-size:9px;font-weight:600;color:var(--gr);cursor:pointer;}
+.stab.active{background:var(--p);color:#fff;}
+.secp{display:none;}.secp.active{display:block;}
+.rwrap{background:linear-gradient(135deg,var(--p),#2a5a8c);border-radius:12px;padding:14px;color:#fff;margin-bottom:10px;}
+.rwrap h3{color:var(--s);font-size:12px;font-weight:700;margin-bottom:10px;}
+.rel{background:rgba(255,255,255,.1);border-radius:8px;padding:10px;margin-bottom:7px;}
+.rel h4{color:var(--s);font-size:11px;font-weight:700;margin-bottom:5px;}
+.rrow{display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.rrow:last-child{border-bottom:none;}
+.rl{color:rgba(255,255,255,.7);}
+.rv{font-weight:700;color:#fff;}
+.cok{background:rgba(39,174,96,.25);border:1px solid rgba(39,174,96,.5);border-radius:7px;padding:9px;font-size:11px;color:#a8f5c8;margin-top:7px;line-height:1.5;}
+.cfail{background:rgba(192,57,43,.25);border:1px solid rgba(192,57,43,.5);border-radius:7px;padding:9px;font-size:11px;color:#ffa8a8;margin-top:7px;line-height:1.5;}
+.rtotal{background:rgba(200,168,64,.2);border-radius:8px;padding:10px;text-align:center;margin-top:9px;}
+.solbox{background:linear-gradient(135deg,#1a3a5c,#2980b9);border-radius:12px;padding:13px;color:#fff;margin-bottom:10px;}
+.solbox h3{color:var(--s);font-size:12px;font-weight:700;margin-bottom:8px;}
+.solgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;}
+.soli{background:rgba(255,255,255,.12);border-radius:7px;padding:8px;text-align:center;}
+.solv{font-size:17px;font-weight:900;color:var(--s);}
+.soll{font-size:9px;color:rgba(255,255,255,.75);}
+.cmpw{display:flex;justify-content:center;margin-bottom:8px;}
+.cmp{width:96px;height:96px;position:relative;}
+.cring{width:96px;height:96px;border-radius:50%;border:3px solid rgba(255,255,255,.28);position:relative;display:flex;align-items:center;justify-content:center;}
+.cn,.cs,.ce,.cw2{position:absolute;font-size:8px;font-weight:700;color:rgba(255,255,255,.68);}
+.cn{top:-1px;left:50%;transform:translateX(-50%);}
+.cs{bottom:-1px;left:50%;transform:translateX(-50%);}
+.ce{right:0;top:50%;transform:translateY(-50%);}
+.cw2{left:0;top:50%;transform:translateY(-50%);}
+.sarrow{width:38px;height:3px;background:var(--s);position:absolute;transform-origin:right center;right:50%;top:50%;}
+.sdot{width:9px;height:9px;background:var(--s);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
+.soltbl{width:100%;border-collapse:collapse;font-size:10px;}
+.soltbl th{background:rgba(255,255,255,.14);padding:4px 5px;text-align:left;color:rgba(255,255,255,.82);}
+.soltbl td{padding:3px 5px;border-bottom:1px solid rgba(255,255,255,.05);}
+.albox{background:rgba(255,255,255,.09);border-radius:7px;padding:9px;margin-top:7px;font-size:11px;line-height:1.7;}
+#consulta{background:#f0f4f8;}
+.carea{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px;}
+.mb{display:flex;gap:6px;align-items:flex-start;max-width:91%;}
+.mu{display:flex;justify-content:flex-end;}
+.bav{width:25px;height:25px;background:var(--p);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.bb{background:var(--w);border-radius:11px;border-bottom-left-radius:3px;padding:8px 10px;font-size:11px;line-height:1.55;box-shadow:0 2px 5px rgba(0,0,0,.07);}
+.bu{background:var(--p);color:#fff;border-radius:11px;border-bottom-right-radius:3px;padding:8px 10px;font-size:11px;line-height:1.55;max-width:80%;}
+.mt{font-size:9px;color:var(--gr);margin-top:2px;}
+.mtr{font-size:9px;color:var(--gr);margin-top:2px;text-align:right;}
+.tyd{display:flex;gap:4px;padding:2px 0;}
+.tyd span{width:6px;height:6px;background:var(--gr);border-radius:50%;animation:bc 1.4s infinite;}
+.tyd span:nth-child(2){animation-delay:.2s;}.tyd span:nth-child(3){animation-delay:.4s;}
+@keyframes bc{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.qqrow{display:flex;gap:5px;overflow-x:auto;padding:5px 10px 0;flex-shrink:0;}
+.qqrow::-webkit-scrollbar{height:0;}
+.qqb{background:rgba(26,58,92,.08);border:1px solid rgba(26,58,92,.2);border-radius:10px;padding:4px 8px;font-size:10px;cursor:pointer;white-space:nowrap;color:var(--p);}
+.cia{padding:7px;background:var(--w);border-top:1px solid var(--lt);display:flex;gap:5px;align-items:center;flex-shrink:0;}
+.ci{flex:1;border:2px solid var(--lt);border-radius:16px;padding:7px 11px;font-size:11px;outline:none;resize:none;font-family:inherit;min-height:35px;max-height:65px;}
+.ci:focus{border-color:var(--p);}
+.sb{width:35px;height:35px;background:var(--p);border:none;border-radius:50%;color:#fff;font-size:14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.ptabs{display:flex;background:var(--w);border-radius:9px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.07);}
+.ptab{flex:1;padding:9px;border:none;background:transparent;font-size:11px;font-weight:600;color:var(--gr);cursor:pointer;}
+.ptab.active{background:var(--p);color:#fff;}
+.wpl{background:linear-gradient(135deg,#e31837,#9b0000);border-radius:9px;padding:11px;text-align:center;color:#fff;margin-bottom:9px;}
+.wpl .wn{font-size:17px;font-weight:900;}.wpl .ws{font-size:10px;color:rgba(255,255,255,.78);}
+.bbi{background:#f0f4ff;border:1px solid rgba(26,58,92,.15);border-radius:9px;padding:11px;margin-bottom:9px;}
+.br{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(26,58,92,.08);}
+.br:last-child{border-bottom:none;}
+.bl{font-size:10px;color:var(--gr);font-weight:600;}.bv{font-size:11px;font-weight:700;color:var(--p);}
+.cpb{background:var(--lt);border:none;border-radius:5px;padding:2px 7px;font-size:9px;cursor:pointer;color:var(--p);font-weight:600;}
+.bpay{width:100%;padding:10px;border:none;border-radius:9px;background:linear-gradient(135deg,#e31837,#9b0000);color:#fff;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;}
+.bwa2{width:100%;padding:10px;border:none;border-radius:9px;background:#25d366;color:#fff;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+.srvc{background:var(--w);border-radius:11px;padding:13px;margin-bottom:9px;box-shadow:0 3px 11px rgba(0,0,0,.09);border-left:5px solid var(--p);}
+.srvc h3{color:var(--p);font-size:12px;font-weight:700;margin-bottom:4px;}
+.srvc p{font-size:11px;color:#444;line-height:1.55;margin-bottom:8px;}
+.srvc ul{margin:3px 0 8px 13px;font-size:11px;color:#444;line-height:1.65;}
+.planb{background:var(--w);border-radius:12px;padding:15px;margin-bottom:10px;box-shadow:0 3px 11px rgba(0,0,0,.09);border:2px solid transparent;}
+.planb.pop{border-color:var(--s);}
+.planb .pico{font-size:26px;margin-bottom:4px;}
+.planb .pn{font-size:16px;font-weight:800;color:var(--p);}
+.planb .pp{font-size:22px;font-weight:900;color:var(--s);margin:4px 0;}
+.planb .pp span{font-size:10px;color:var(--gr);font-weight:500;}
+.planb ul{list-style:none;margin:8px 0;}
+.planb li{padding:2px 0;font-size:11px;color:#333;display:flex;align-items:center;gap:5px;}
+.planb li::before{content:'✓';color:var(--g);font-weight:700;}
+.bbest{background:rgba(39,174,96,.1);color:var(--g);border-radius:5px;padding:2px 8px;font-size:10px;font-weight:600;text-align:center;margin-bottom:5px;}
+.psts{display:flex;margin-bottom:10px;}
+.pst{flex:1;padding:5px 2px;text-align:center;font-size:9px;font-weight:700;color:var(--gr);border-bottom:3px solid var(--lt);}
+.pst.active{color:var(--p);border-bottom-color:var(--p);}
+.pst.done{color:var(--g);border-bottom-color:var(--g);}
+.pst-n{width:16px;height:16px;border-radius:50%;background:var(--lt);color:var(--gr);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;}
+.pst.active .pst-n{background:var(--p);color:#fff;}
+.pst.done .pst-n{background:var(--g);color:#fff;}
+.sp{display:none;}.sp.active{display:block;}
+.tipog{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:9px;}
+.tipob{background:var(--w);border:2px solid var(--lt);border-radius:8px;padding:9px 5px;text-align:center;cursor:pointer;}
+.tipob.sel{border-color:var(--p);background:rgba(26,58,92,.05);}
+.tipob .tico{font-size:20px;margin-bottom:2px;}
+.tipob span{font-size:10px;font-weight:700;color:var(--p);display:block;}
+.pres-r{background:linear-gradient(135deg,var(--p),#2a5a8c);border-radius:12px;padding:13px;color:#fff;margin-bottom:9px;}
+.prr{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:11px;}
+.prr:last-child{border-bottom:none;}
+.prt{background:rgba(200,168,64,.2);border-radius:7px;padding:9px;text-align:center;margin-top:8px;}
+.prt .tm{font-size:20px;font-weight:900;color:var(--s);}
+.prt .ts{font-size:10px;color:rgba(255,255,255,.68);}
+.curg{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.curi{background:var(--lt);border-radius:6px;padding:7px;text-align:center;}
+.pay-p{background:linear-gradient(135deg,var(--s),#e8c84a);border-radius:9px;padding:11px;text-align:center;margin-bottom:9px;}
+.pay-p h4{color:var(--p);font-size:12px;font-weight:800;margin-bottom:2px;}
+.pay-p .bigp{font-size:24px;font-weight:900;color:var(--p);}
+.pay-p p{color:rgba(26,58,92,.72);font-size:10px;margin-bottom:8px;}
+#admin{background:var(--bg);}
+.atb{background:var(--r);color:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.atb span{font-weight:700;font-size:13px;}
+.admtabs{display:flex;background:var(--w);border-radius:9px;overflow-x:auto;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.07);}
+.admtabs::-webkit-scrollbar{height:0;}
+.at{flex:0 0 auto;padding:9px 10px;border:none;background:transparent;font-size:10px;font-weight:600;color:var(--gr);cursor:pointer;white-space:nowrap;}
+.at.active{background:var(--r);color:#fff;}
+.atp{display:none;}.atp.active{display:block;}
+.mer{background:var(--lt);border-radius:8px;padding:9px;margin-bottom:7px;}
+.mer .rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.mer .rh span{font-size:11px;font-weight:700;color:var(--p);}
+.mer .dl{background:#fff5f5;border:none;border-radius:5px;padding:2px 8px;font-size:10px;color:var(--r);cursor:pointer;}
+.savb{background:var(--g);color:#fff;border:none;border-radius:7px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;}
+.addb{width:100%;padding:7px;border:2px dashed var(--lt);border-radius:7px;background:transparent;color:var(--gr);font-size:11px;cursor:pointer;margin-top:3px;}
+.mover{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:600;align-items:center;justify-content:center;padding:13px;}
+.mover.show{display:flex;}
+.mbox{background:var(--w);border-radius:14px;padding:19px;width:100%;max-width:320px;text-align:center;}
+.acode{font-size:18px;font-weight:900;letter-spacing:2px;color:var(--s);background:var(--p);padding:10px;border-radius:8px;margin:7px 0;word-break:break-all;line-height:1.4;}
+.bwa3{width:100%;padding:10px;border:none;border-radius:8px;background:#25d366;color:#fff;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:7px;}
+.bcls{width:100%;padding:8px;border:2px solid var(--lt);border-radius:8px;background:transparent;color:var(--gr);font-size:11px;cursor:pointer;margin-top:6px;}
+#toast{display:none;position:fixed;bottom:55px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:6px 13px;border-radius:13px;font-size:11px;z-index:9999;white-space:nowrap;pointer-events:none;}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+
+<div class="scr active" id="landing">
+  <div class="land-hero">
+    <div class="llogo">S&amp;S</div>
+    <div class="lh1">Sa&amp;Se</div>
+    <div class="lsub">S P A</div>
+    <div class="ltag">INGENIERÍA &amp; CONSTRUCCIÓN · 🇨🇱 CHILE</div>
+    <div class="lline"></div>
+    <div class="ldesc">La plataforma tecnológica más completa de Chile para profesionales de la construcción. Normas OGUC 2025, cálculo energético CEV y mucho más.</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">9</div><div class="stat-l">Zonas NCh1079</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Normas 2025</div></div>
+    <div class="stat"><div class="stat-n">CEV</div><div class="stat-l">Ley 21.305</div></div>
+  </div>
+  <div class="lservs">
+    <h2>¿Qué incluye?</h2>
+    <div class="li">Diseñada por expertos en arquitectura e ingeniería para respuestas precisas basadas en normativa chilena vigente.</div>
+    <div class="sitem"><div class="si">🧮</div><h3>Calculadora Envolvente Térmica</h3><p>Calcula U y Rt de muros, cielos, pisos, ventanas y puertas según las 9 zonas climáticas. Verifica cumplimiento OGUC Art.4.1.10 con explicación detallada.</p><span class="stag">OGUC 4.1.10 · NCh853 · CEV</span></div>
+    <div class="sitem"><div class="si">☀️</div><h3>Calculadora Solar con GPS</h3><p>Azimut, cénit, altitud solar y recorrido hora a hora. Coordenadas automáticas por GPS o dirección. Diseña aleros correctamente.</p><span class="stag">Azimut · Cénit · Aleros</span></div>
+    <div class="sitem"><div class="si">🏗️</div><h3>Presupuesto Online</h3><p>Presupuesto referencial con desglose de materiales, mano de obra por oficio, honorarios y permisos. 16 regiones, sin límite de m².</p><span class="stag">16 Regiones · Sin límite m²</span></div>
+    <div class="sitem"><div class="si">🤖</div><h3>Consulta IA Normativa</h3><p>Asistente entrenado con OGUC, NCh433, NCh853, CEV, Ley 21.305 y más. Respuestas con fundamento normativo.</p><span class="stag">OGUC · NCh433 · CEV</span></div>
+    <div class="sitem"><div class="si">🏢</div><h3>Servicios Profesionales</h3><p>Planimetría, ITO, Evaluación Energética y Construcción. Cotización por WhatsApp en 24 horas.</p><span class="stag">ITO · CEE · Planimetría</span></div>
+  </div>
+  <div class="lcta">
+    <h3>Accede ahora</h3>
+    <p>Plan mensual desde $9.990 o anual con 2 meses gratis.</p>
+    <button class="btn-l btn-lp" id="btnGoLogin">🔐 Ingresar con mi cuenta</button>
+    <button class="btn-l btn-ls" id="btnGoSub">⭐ Quiero suscribirme</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+
+<div class="scr" id="login">
+  <div class="lbox">
+    <div class="blogo">S&amp;S</div>
+    <h2>Bienvenido a Sa&amp;Se Spa</h2>
+    <p>Ingresa tus credenciales de acceso</p>
+    <input class="inp" type="text" id="l_user" placeholder="Usuario" autocomplete="off">
+    <input class="inp" type="password" id="l_pass" placeholder="Contraseña" autocomplete="off">
+    <div class="lerr" id="l_err">⚠️ Usuario o contraseña incorrectos</div>
+    <button class="btn-login bl-p" id="btnDoLogin">Ingresar →</button>
+    <div class="divdr">¿Aún no tienes cuenta?</div>
+    <button class="btn-login bl-g" id="btnGoSub2">⭐ Suscribirme y obtener acceso</button>
+    <div style="text-align:center;font-size:10px;color:var(--gr);margin-top:7px;">Recibirás usuario y contraseña de 16 dígitos por WhatsApp</div>
+    <button style="background:none;border:none;color:var(--gr);font-size:11px;cursor:pointer;margin-top:7px;width:100%;" id="btnBackLand">← Volver al inicio</button>
+  </div>
+</div>
+
+<!-- MENU -->
+
+<div class="scr" id="menu">
+  <div class="mhdr">
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px;">
+      <div style="width:30px;height:30px;background:var(--s);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--p);font-size:11px;">S&amp;S</div>
+      <span style="font-size:16px;font-weight:800;color:var(--s);">Sa&amp;Se Spa</span>
+    </div>
+    <h2>Menú Principal</h2>
+    <p id="menuUser">Plataforma Profesional · Chile 2026</p>
+  </div>
+  <div class="mgrid" id="mgrid">
+    <div class="mc" style="border-top-color:#1abc9c;" id="m-env"><div class="ico">🧮</div><h3>Calculadora Envolvente</h3><p>OGUC · CEV · NCh1079</p></div>
+    <div class="mc" style="border-top-color:#f39c12;" id="m-solar"><div class="ico">☀️</div><h3>Posición Solar</h3><p>GPS · Azimut · Cénit</p></div>
+    <div class="mc" style="border-top-color:#e67e22;" id="m-presup"><div class="ico">🏗️</div><h3>Presupuesto Online</h3><p>Sin límite · $100.000</p></div>
+    <div class="mc" style="border-top-color:#3498db;" id="m-chat"><div class="ico">🤖</div><h3>Consulta IA</h3><p>Normas · OGUC · CEV</p></div>
+    <div class="mc" style="border-top-color:#9b59b6;" id="m-serv"><div class="ico">🏢</div><h3>Servicios</h3><p>ITO · CEE · Planimetría</p></div>
+    <div class="mc" style="border-top-color:#c8a840;" id="m-sub"><div class="ico">⭐</div><h3>Suscripción</h3><p>Planes &amp; Precios</p></div>
+    <div class="mc" style="border-top-color:#e74c3c;" id="m-pagos"><div class="ico">💳</div><h3>Pagos</h3><p>CLP · USD · WebPay</p></div>
+    <div class="mc" style="border-top-color:#25d366;" id="m-wa"><div class="ico">💬</div><h3>WhatsApp</h3><p>Contacto directo</p></div>
+  </div>
+  <div style="padding:0 12px 12px;flex-shrink:0;">
+    <button class="btn-p" style="background:rgba(231,76,60,.1);color:var(--r);font-size:11px;" id="btnLogout">🔐 Cerrar sesión</button>
+  </div>
+</div>
+
+<!-- ENVOLVENTE -->
+
+<div class="scr" id="envolvente">
+  <div class="tb"><div class="tbl"><div class="ml">🧮</div><span>Calculadora Envolvente</span></div><button class="bkb" data-back="menu">← Volver</button></div>
+  <div class="ca">
+    <div class="note">📐 OGUC Art.4.1.10 · NCh1079 · CEV Ley 21.305 · Vigente 28.11.2025</div>
+    <div class="card">
+      <h3>🗺️ Paso 1 — Zona Climática NCh1079</h3>
+      <div class="zpick" id="zpick"></div>
+      <div class="zbadge" id="zbadge"></div>
+    </div>
+    <div class="stabs">
+      <button class="stab active" data-s="muros">🧱 Muros</button>
+      <button class="stab" data-s="cielos">🏠 Cielos</button>
+      <button class="stab" data-s="piso">🏗️ Piso</button>
+      <button class="stab" data-s="ventanas">🪟 Ventanas</button>
+      <button class="stab" data-s="puertas">🚪 Puertas</button>
+    </div>
+    <!-- MUROS -->
+    <div class="secp active" id="s-muros">
+      <div class="card">
+        <h3>🧱 Muros Perimetrales</h3>
+        <div class="ibox">Ingresa estructura, dimensiones y aislación. Los vanos se descuentan automáticamente del área.</div>
+        <div class="fg"><label>Material de estructura</label>
+          <select id="mur_mat">
+            <option value="1.750,150">Hormigón armado G25 — 150mm</option>
+            <option value="1.750,200">Hormigón armado G25 — 200mm</option>
+            <option value="0.810,140" selected>Albañilería ladrillo fiscal — 140mm</option>
+            <option value="0.810,200">Albañilería ladrillo fiscal — 200mm</option>
+            <option value="0.560,190">Bloque hormigón hueco — 190mm</option>
+            <option value="0.120,90">Tabique madera 2x4" — 90mm</option>
+            <option value="0.120,140">Tabique madera 2x6" — 140mm</option>
+            <option value="0.180,100">Tabique metalcon — 100mm</option>
+            <option value="0.650,300">Adobe — 300mm</option>
+          </select>
+        </div>
+        <div class="row3">
+          <div class="fg"><label>Alto (m)</label><input type="number" id="mur_alto" value="2.4" step="0.01" min="0.1"></div>
+          <div class="fg"><label>Largo total (m)</label><input type="number" id="mur_largo" value="20" step="0.01" min="0.1"></div>
+          <div class="fg"><label>Espesor (mm)</label><input type="number" id="mur_esp" value="140" step="1" min="1"></div>
+        </div>
+        <h4>Aislación</h4>
+        <div class="row3">
+          <div class="fg"><label>Material aislante</label>
+            <select id="mur_ais">
+              <option value="0,0">Sin aislación</option>
+              <option value="0.042,50">Lana vidrio 8kg — 50mm</option>
+              <option value="0.038,80">Lana vidrio 14kg — 80mm</option>
+              <option value="0.034,60">Lana mineral 32kg — 60mm</option>
+              <option value="0.040,50">EPS 10kg — 50mm</option>
+              <option value="0.035,80">EPS 20kg — 80mm</option>
+              <option value="0.034,60">XPS — 60mm</option>
+              <option value="0.023,50">PIR — 50mm</option>
+              <option value="0.025,50">PUR — 50mm</option>
+            </select>
+          </div>
+          <div class="fg"><label>Espesor ais. (mm)</label><input type="number" id="mur_ais_esp" value="50" min="1" max="300"></div>
+          <div class="fg"><label>Revestimiento</label>
+            <select id="mur_rev">
+              <option value="0.180,10" selected>Volcanita/Yeso 10mm</option>
+              <option value="0.350,8">Fibrocemento 8mm</option>
+              <option value="0.870,25">Estuco/Mortero 25mm</option>
+              <option value="0,0">Sin revestimiento</option>
+            </select>
+          </div>
+        </div>
+        <h4>Descuento vanos exteriores</h4>
+        <div class="row3">
+          <div class="fg"><label>N° ventanas</label><input type="number" id="mur_nven" value="4" min="0"></div>
+          <div class="fg"><label>Ancho ven. (m)</label><input type="number" id="mur_aven" value="1.0" step="0.01" min="0.1"></div>
+          <div class="fg"><label>Alto ven. (m)</label><input type="number" id="mur_hven" value="1.2" step="0.01" min="0.1"></div>
+        </div>
+        <div class="row3">
+          <div class="fg"><label>N° puertas</label><input type="number" id="mur_nprt" value="1" min="0"></div>
+          <div class="fg"><label>Ancho prt. (m)</label><input type="number" id="mur_aprt" value="0.9" step="0.01" min="0.1"></div>
+          <div class="fg"><label>Alto prt. (m)</label><input type="number" id="mur_hprt" value="2.1" step="0.01" min="0.1"></div>
+        </div>
+      </div>
+    </div>
+    <!-- CIELOS -->
+    <div class="secp" id="s-cielos">
+      <div class="card">
+        <h3>🏠 Techumbre / Cielo</h3>
+        <div class="fg"><label>Estructura techumbre</label>
+          <select id="cie_est">
+            <option value="0.120,38">Cerchas madera — 38mm</option>
+            <option value="0.120,89">Cerchas madera — 89mm</option>
+            <option value="1.750,120">Losa hormigón — 120mm</option>
+            <option value="1.750,160">Losa hormigón — 160mm</option>
+            <option value="0.180,100">Perfil metalcon — 100mm</option>
+          </select>
+        </div>
+        <div class="fg"><label>Cubierta exterior</label>
+          <select id="cie_cub">
+            <option value="50.000,0.4">Zinc-alum 0.4mm</option>
+            <option value="50.000,0.5">Zinc-alum 0.5mm</option>
+            <option value="0.350,4">Fibrocemento 4mm</option>
+            <option value="0.810,20">Teja arcilla 20mm</option>
+            <option value="0.130,12">OSB 12mm</option>
+          </select>
+        </div>
+        <div class="fg"><label>Cielo interior</label>
+          <select id="cie_int">
+            <option value="0.180,10" selected>Volcanita/Yeso 10mm</option>
+            <option value="0.350,6">Fibrocemento 6mm</option>
+            <option value="0.130,11">OSB 11mm</option>
+            <option value="0.120,15">Madera 15mm</option>
+            <option value="0,0">Sin cielo</option>
+          </select>
+        </div>
+        <div class="fg"><label>Aislación</label>
+          <select id="cie_ais">
+            <option value="0,0">Sin aislación</option>
+            <option value="0.042,80" selected>Lana vidrio 8kg — 80mm</option>
+            <option value="0.038,100">Lana vidrio 14kg — 100mm</option>
+            <option value="0.034,80">Lana mineral — 80mm</option>
+            <option value="0.040,80">EPS 10kg — 80mm</option>
+            <option value="0.035,100">EPS 20kg — 100mm</option>
+            <option value="0.023,60">PIR — 60mm</option>
+          </select>
+        </div>
+        <div class="fg"><label>Espesor aislación (mm)</label><input type="number" id="cie_ais_esp" value="80" min="1" max="500"></div>
+        <div class="row2">
+          <div class="fg"><label>Largo (m)</label><input type="number" id="cie_largo" value="10" step="0.01" min="0.1"></div>
+          <div class="fg"><label>Ancho (m)</label><input type="number" id="cie_ancho" value="8" step="0.01" min="0.1"></div>
+        </div>
+      </div>
+    </div>
+    <!-- PISO -->
+    <div class="secp" id="s-piso">
+      <div class="card">
+        <h3>🏗️ Piso Ventilado</h3>
+        <div class="fg"><label>Material cimiento/sobrecimiento</label>
+          <select id="pis_cim">
+            <option value="1.750,200">Hormigón G25 — 200mm</option>
+            <option value="1.750,300">Hormigón G25 — 300mm</option>
+            <option value="0.560,200">Bloque hormigón — 200mm</option>
+            <option value="0.810,150">Albañilería ladrillo — 150mm</option>
+          </select>
+        </div>
+        <div class="fg"><label>Material de piso/entrepiso</label>
+          <select id="pis_mat">
+            <option value="0.120,38">Entablado madera 38mm</option>
+            <option value="0.120,20">Parquet madera 20mm</option>
+            <option value="1.750,120">Losa hormigón 120mm</option>
+            <option value="0.810,14">Cerámico/Porcelanato 14mm</option>
+            <option value="0.180,10">Piso flotante 10mm</option>
+          </select>
+        </div>
+        <div class="fg"><label>Aislación bajo piso</label>
+          <select id="pis_ais">
+            <option value="0,0">Sin aislación</option>
+            <option value="0.042,50" selected>Lana vidrio 8kg — 50mm</option>
+            <option value="0.035,80">EPS 20kg — 80mm</option>
+            <option value="0.034,60">XPS — 60mm</option>
+            <option value="0.023,50">PIR — 50mm</option>
+          </select>
+        </div>
+        <div class="fg"><label>Espesor aislación (mm)</label><input type="number" id="pis_ais_esp" value="50" min="1" max="300"></div>
+        <div class="row2">
+          <div class="fg"><label>Largo (m)</label><input type="number" id="pis_largo" value="10" step="0.01" min="0.1"></div>
+          <div class="fg"><label>Ancho (m)</label><input type="number" id="pis_ancho" value="8" step="0.01" min="0.1"></div>
+        </div>
+      </div>
+    </div>
+    <!-- VENTANAS -->
+    <div class="secp" id="s-ventanas">
+      <div class="card">
+        <h3>🪟 Ventanas Exteriores — 6 Tipos</h3>
+        <div class="ibox">Ingresa cantidad 0 para tipos no utilizados.</div>
+        <div id="ventiposcont"></div>
+        <div class="fg" style="margin-top:7px;"><label>Marco predominante</label>
+          <select id="ven_marco">
+            <option value="aluminio_rpt" selected>Aluminio con RPT</option>
+            <option value="aluminio_sin">Aluminio sin RPT</option>
+            <option value="pvc">PVC</option>
+            <option value="madera">Madera</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <!-- PUERTAS -->
+    <div class="secp" id="s-puertas">
+      <div class="card">
+        <h3>🚪 Puertas Opacas Exteriores</h3>
+        <div class="fg"><label>Material y tipo</label>
+          <select id="prt_tipo">
+            <option value="3.50">Madera maciza sin aislación (U=3.50)</option>
+            <option value="2.20" selected>Madera con núcleo aislante (U=2.20)</option>
+            <option value="2.00">Madera + lana mineral (U=2.00)</option>
+            <option value="1.80">Panel SIP madera (U=1.80)</option>
+            <option value="1.60">Acero + EPS (U=1.60)</option>
+            <option value="1.40">Puerta termoacústica (U=1.40)</option>
+            <option value="1.20">Puerta alta eficiencia (U=1.20)</option>
+          </select>
+        </div>
+        <div class="row3">
+          <div class="fg"><label>Ancho (m)</label><input type="number" id="prt_ancho" value="0.9" step="0.01" min="0.3"></div>
+          <div class="fg"><label>Alto (m)</label><input type="number" id="prt_alto" value="2.1" step="0.01" min="1.0"></div>
+          <div class="fg"><label>Cantidad</label><input type="number" id="prt_cant" value="1" min="1" max="20"></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-p bpr" id="btnCalcEnv" style="margin-bottom:10px;">⚡ Calcular Envolvente Completa</button>
+    <div id="envResult" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- SOLAR -->
+
+<div class="scr" id="solar">
+  <div class="tb"><div class="tbl"><div class="ml">☀️</div><span>Posición Solar</span></div><button class="bkb" data-back="menu">← Volver</button></div>
+  <div class="ca">
+    <div class="note">📍 Escribe ciudad o dirección → coordenadas automáticas</div>
+    <div class="card">
+      <h3>🗺️ Ubicación</h3>
+      <div class="fg"><label>Ciudad o dirección</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="sol_ciudad" placeholder="Ej: Temuco, Av. Caupolicán 123" style="flex:1;border:2px solid var(--lt);border-radius:7px;padding:7px 10px;font-size:12px;outline:none;" autocomplete="off">
+          <button style="background:var(--p);color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11px;cursor:pointer;white-space:nowrap;" id="btnGeo">🔍</button>
+        </div>
+      </div>
+      <div style="background:rgba(26,58,92,.06);border-radius:6px;padding:7px;font-size:10px;color:var(--p);margin-bottom:8px;" id="geoStatus">📍 Busca una ciudad o usa el GPS para obtener coordenadas automáticamente</div>
+      <div class="row2">
+        <div class="fg"><label>Latitud</label><input type="number" id="sol_lat" step="0.0001" placeholder="-38.7359"></div>
+        <div class="fg"><label>Longitud</label><input type="number" id="sol_lon" step="0.0001" placeholder="-72.5904"></div>
+      </div>
+      <div class="row2">
+        <div class="fg"><label>Fecha</label><input type="date" id="sol_fecha"></div>
+        <div class="fg"><label>Hora</label><input type="time" id="sol_hora" value="12:00"></div>
+      </div>
+      <button class="btn-p bpr" id="btnCalcSolar">☀️ Calcular Posición Solar</button>
+      <button class="btn-p" style="background:rgba(26,58,92,.1);color:var(--p);margin-top:5px;" id="btnGPS">📍 Usar GPS</button>
+    </div>
+    <div id="solarRes" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- PRESUPUESTO -->
+
+<div class="scr" id="presupuesto">
+  <div class="tb"><div class="tbl"><div class="ml">🏗️</div><span>Presupuesto Online</span></div><button class="bkb" data-back="menu">← Volver</button></div>
+  <div class="ca">
+    <div class="note">💡 Sin límite de m² · Pago único $100.000 CLP</div>
+    <div class="psts">
+      <div class="pst active" id="ps1"><div class="pst-n">1</div>Datos</div>
+      <div class="pst" id="ps2"><div class="pst-n">2</div>Obra</div>
+      <div class="pst" id="ps3"><div class="pst-n">3</div>Resultado</div>
+      <div class="pst" id="ps4"><div class="pst-n">4</div>Pago</div>
+    </div>
+    <div class="sp active" id="sp1">
+      <div class="card"><h3>👤 Datos del Cliente</h3>
+        <div class="fg"><label>Nombre completo *</label><input type="text" id="pr_nom" placeholder="Juan Pérez González"></div>
+        <div class="fg"><label>Teléfono / WhatsApp *</label><input type="tel" id="pr_tel" placeholder="+56 9 1234 5678"></div>
+        <div class="fg"><label>Correo electrónico *</label><input type="email" id="pr_email" placeholder="correo@ejemplo.cl"></div>
+        <div class="fg"><label>Nombre / dirección de la obra *</label><input type="text" id="pr_obra" placeholder="Ej: Casa Av. Principal 123, Temuco"></div>
+        <div class="fg"><label>Región *</label>
+          <select id="pr_reg">
+            <option value="">— Selecciona región —</option>
+            <option value="Arica y Parinacota">Arica y Parinacota</option>
+            <option value="Tarapacá">Tarapacá</option>
+            <option value="Antofagasta">Antofagasta</option>
+            <option value="Atacama">Atacama</option>
+            <option value="Coquimbo">Coquimbo</option>
+            <option value="Valparaíso">Valparaíso</option>
+            <option value="Metropolitana">Metropolitana</option>
+            <option value="OHiggins">O'Higgins</option>
+            <option value="Maule">Maule</option>
+            <option value="Nuble">Ñuble</option>
+            <option value="Biobio">Biobío</option>
+            <option value="Araucania">La Araucanía</option>
+            <option value="LosRios">Los Ríos</option>
+            <option value="LosLagos">Los Lagos</option>
+            <option value="Aysen">Aysén</option>
+            <option value="Magallanes">Magallanes</option>
+          </select>
+        </div>
+        <button class="btn-p bpr" id="btnPSp1">Siguiente →</button>
+      </div>
+    </div>
+    <div class="sp" id="sp2">
+      <div class="card"><h3>🏠 Tipo de Obra</h3>
+        <div class="tipog">
+          <div class="tipob sel" data-tipo="nueva"><div class="tico">🏠</div><span>Nueva</span></div>
+          <div class="tipob" data-tipo="ampliacion"><div class="tico">🔨</div><span>Ampliación</span></div>
+          <div class="tipob" data-tipo="remodelacion"><div class="tico">🎨</div><span>Remodelación</span></div>
+        </div>
+        <div class="fg"><label>Superficie m² *</label><input type="number" id="pr_m2" placeholder="Ej: 120" min="1"></div>
+        <div class="fg"><label>Estándar *</label>
+          <select id="pr_std">
+            <option value="economico">Económico</option>
+            <option value="medio" selected>Medio (estándar)</option>
+            <option value="alto">Alto (premium)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:7px;">
+          <button class="btn-p bpr" id="btnPSp2b" style="flex:0 0 70px;font-size:11px;">← Atrás</button>
+          <button class="btn-p bps" id="btnPSp2" style="flex:1;">Calcular →</button>
+        </div>
+      </div>
+    </div>
+    <div class="sp" id="sp3">
+      <div class="pres-r" id="presRes"></div>
+      <div style="background:var(--w);border-radius:9px;padding:11px;margin-bottom:9px;box-shadow:0 3px 11px rgba(0,0,0,.09);">
+        <h4 style="color:var(--p);font-size:11px;font-weight:700;margin-bottom:7px;">💱 Equivalencias</h4>
+        <div class="curg" id="curGrid"></div>
+      </div>
+      <div style="background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.25);border-radius:7px;padding:8px;font-size:10px;color:#922b21;margin-bottom:8px;">⚠️ Valores referenciales. No constituyen oferta formal.</div>
+      <div style="display:flex;gap:7px;">
+        <button class="btn-p bpr" id="btnPSp3b" style="flex:0 0 70px;font-size:11px;">← Atrás</button>
+        <button class="btn-p bpg" id="btnPSp3" style="flex:1;">Pagar $100.000 →</button>
+      </div>
+    </div>
+    <div class="sp" id="sp4">
+      <div class="pay-p"><h4>💳 Pago único de servicio</h4><div class="bigp">$100.000</div><p>Presupuesto online · Válido 30 días</p></div>
+      <div class="card">
+        <div class="fg"><label>Nombre titular</label><input type="text" id="pp_nom" placeholder="Como aparece en tarjeta"></div>
+        <div class="fg"><label>RUT</label><input type="text" id="pp_rut" placeholder="12.345.678-9" maxlength="12"></div>
+        <div class="fg"><label>Email (recibe presupuesto)</label><input type="email" id="pp_email" placeholder="correo@ejemplo.cl"></div>
+        <div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;">
+          <span style="background:#1a1a6e;color:#fff;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;">VISA</span>
+          <span style="background:#eb001b;color:#fff;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;">MC</span>
+          <span style="background:#ff6600;color:#fff;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;">AMEX</span>
+          <span style="background:var(--lt);border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;">Débito</span>
+        </div>
+        <button class="bpay" id="btnPagarPres">🔒 Pagar con WebPay — $100.000</button>
+        <button class="bwa2" id="btnWAPres" style="margin-top:7px;">💬 Transferencia vía WhatsApp</button>
+      </div>
+      <button class="btn-p bpr" id="btnPSp4b">← Atrás</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+
+<div class="scr" id="consulta">
+  <div class="tb">
+    <div class="tbl"><div class="ml" style="background:var(--s);font-size:12px;">🤖</div>
+      <div><div style="font-weight:700;font-size:12px;color:var(--s);">Consulta IA</div><div style="font-size:9px;color:rgba(255,255,255,.68);">OGUC · CEV · Normas Chile</div></div>
+    </div>
+    <button class="bkb" data-back="menu">← Volver</button>
+  </div>
+  <div class="qqrow">
+    <div class="qqb" data-q="¿Qué exige el Art.4.1.10 OGUC 2025?">OGUC 4.1.10</div>
+    <div class="qqb" data-q="Muéstrame la Tabla 1 OGUC con valores U máx por zona">Tabla 1 U máx.</div>
+    <div class="qqb" data-q="¿Qué es el R100 mínimo del aislante? Tabla 2 OGUC">R100 aislantes</div>
+    <div class="qqb" data-q="¿Qué es la CEV y qué evalúa?">CEV Ley 21.305</div>
+    <div class="qqb" data-q="¿Cuál es la escala de calificación CEV de A+ a G?">Escala CEV A+→G</div>
+    <div class="qqb" data-q="¿Cómo mejorar la calificación CEV de mi proyecto?">Mejorar CEV</div>
+    <div class="qqb" data-q="Valores lambda de materiales aislantes NCh853">λ aislantes</div>
+    <div class="qqb" data-q="Valores lambda de materiales estructurales NCh853">λ estructurales</div>
+    <div class="qqb" data-q="¿Qué son los puentes térmicos y cómo solucionarlos?">Puentes térmicos</div>
+    <div class="qqb" data-q="Ejemplo completo cálculo U muro Zona F paso a paso">Ejemplo U muro</div>
+    <div class="qqb" data-q="¿Qué normas sísmicas aplican en Chile? NCh433">NCh433 sísmica</div>
+    <div class="qqb" data-q="¿Cuáles son las zonas sísmicas de Chile?">Zonas sísmicas</div>
+    <div class="qqb" data-q="¿Cómo se clasifican los suelos sísmicos en Chile?">Tipos de suelo</div>
+    <div class="qqb" data-q="¿Cuáles son los sistemas estructurales sísmicos en Chile?">Sistemas estructurales</div>
+    <div class="qqb" data-q="¿Cómo diseño una casa bioclimática en Chile?">Bioclimática</div>
+    <div class="qqb" data-q="¿Cómo afecta la hermeticidad al aire a la eficiencia?">Hermeticidad</div>
+    <div class="qqb" data-q="¿Cómo verificar condensación intersticial en muros?">Condensación</div>
+    <div class="qqb" data-q="¿Qué colores usar en diseño de interiores?">Psicología color</div>
+  </div>
+  <div class="carea" id="cArea"></div>
+  <div class="cia">
+    <textarea class="ci" id="cInp" placeholder="Consulta sobre normas OGUC, CEV, arquitectura..." rows="1"></textarea>
+    <button class="sb" id="sendBtn">➤</button>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+
+<div class="scr" id="servicios">
+  <div class="tb"><div class="tbl"><div class="ml">🏢</div><span>Servicios Profesionales</span></div><button class="bkb" data-back="menu">← Volver</button></div>
+  <div class="ca">
+    <div class="note">🏗️ Sa&amp;Se Spa · Servicios profesionales en todo Chile</div>
+    <div class="srvc" style="border-left-color:#3498db;"><h3>📐 Planimetría y Especialidades</h3><p>Elaboración completa de proyectos para permisos DOM y construcción.</p><ul><li>Planos arquitectura completos</li><li>Proyecto estructural y especialidades</li><li>Gestión permiso DOM</li><li>Recepción final de obras</li></ul><button class="btn-p bpw" id="srv1">💬 Solicitar cotización</button></div>
+    <div class="srvc" style="border-left-color:#e67e22;"><h3>🔍 Inspección Técnica de Obras (ITO)</h3><p>Supervisión y control de calidad según OGUC y especificaciones técnicas.</p><ul><li>Visitas de inspección en obra</li><li>Informes técnicos ITO</li><li>Control materiales y avance</li><li>Coordinación con DOM</li></ul><button class="btn-p bpw" id="srv2">💬 Solicitar cotización</button></div>
+    <div class="srvc" style="border-left-color:#27ae60;"><h3>⚡ Evaluación Energética (CEE)</h3><p>Cálculo y certificación según CEV y OGUC Art.4.1.10.</p><ul><li>Cálculo U envolvente completa (NCh853)</li><li>Calificación Energética CEV (Ley 21.305)</li><li>Informe condensación y puentes térmicos</li></ul><button class="btn-p bpw" id="srv3">💬 Solicitar cotización</button></div>
+    <div class="srvc" style="border-left-color:#9b59b6;"><h3>🏗️ Construcción de Edificaciones</h3><p>Ejecución integral en todo Chile. Obras nuevas, ampliaciones y remodelaciones.</p><ul><li>Viviendas y edificaciones</li><li>Steel frame y madera</li><li>Gestión de subcontratos</li></ul><button class="btn-p bpw" id="srv4">💬 Contactar directamente</button></div>
+  </div>
+</div>
+
+<!-- SUSCRIPCION -->
+
+<div class="scr" id="suscripcion">
+  <div class="tb"><div class="tbl"><div class="ml">⭐</div><span>Suscripción</span></div><button class="bkb" data-back="menu">← Volver</button></div>
+  <div class="ca">
+    <div style="text-align:center;padding:6px 0 12px;"><div style="font-size:24px;">⭐</div><h2 style="color:var(--p);font-size:16px;">Elige tu Plan</h2></div>
+    <div class="planb"><div class="pico">📅</div><div class="pn">Plan Mensual</div><div class="pp">$9.990 <span>/ mes · ≈USD 10</span></div><ul><li>Calculadora Envolvente Térmica</li><li>Posición Solar con GPS</li><li>Presupuesto online</li><li>ChatBot IA normas OGUC/CEV</li><li>Soporte WhatsApp</li></ul><button class="btn-p bpr" data-plan="mensual">Suscribirse Mensual</button></div>
+    <div class="planb pop" style="position:relative;overflow:hidden;"><div style="position:absolute;top:9px;right:-15px;background:var(--s);color:var(--p);font-size:9px;font-weight:700;padding:3px 21px;transform:rotate(35deg);width:92px;text-align:center;">MEJOR</div><div class="pico">🏆</div><div class="pn">Plan Anual</div><div class="bbest">🎉 2 meses gratis — Ahorras $29.880</div><div class="pp">$89.900 <span>/ año · ≈USD 90</span></div><ul><li>Todo el Plan Mensual</li><li>Actualizaciones OGUC automáticas</li><li>Soporte premium WhatsApp</li><li>Factura electrónica</li></ul><button class="btn-p bps" data-plan="anual">Suscribirse Anual ⭐</button></div>
+    <div style="background:var(--lt);border-radius:8px;padding:11px;font-size:11px;color:#444;line-height:1.6;"><strong style="color:var(--p);">🔐 Activación:</strong><br>1. Elige tu plan y paga<br>2. Recibes usuario + contraseña de 16 dígitos por WhatsApp<br>3. Ingresas y accedes a todo</div>
+  </div>
+</div>
+
+<!-- PAGOS -->
+
+<div class="scr" id="pagos">
+  <div class="tb"><div class="tbl"><div class="ml">💳</div><span>Pagos</span></div><button class="bkb" data-back="menu">← Volver</button></div>
+  <div class="ca">
+    <div style="background:var(--w);border-radius:9px;padding:10px;margin-bottom:9px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.07);">
+      <div style="font-size:10px;color:var(--gr);">Plan:</div>
+      <div id="planDisplay" style="font-size:14px;font-weight:800;color:var(--p);margin-top:2px;">Plan Mensual — $9.990/mes</div>
+    </div>
+    <div class="ptabs">
+      <button class="ptab active" data-tab="wp">💳 WebPay</button>
+      <button class="ptab" data-tab="tf">🏦 Transferencia</button>
+      <button class="ptab" data-tab="usd">🇺🇸 USD</button>
+    </div>
+    <div id="tab-wp">
+      <div class="wpl"><div style="font-size:20px;margin-bottom:2px;">💳</div><div class="wn">WebPay Plus</div><div class="ws">Transbank · Crédito, débito o prepago</div></div>
+      <div class="card">
+        <div class="fg"><label>Nombre</label><input type="text" id="wp_nom" placeholder="Juan Pérez González"></div>
+        <div class="fg"><label>RUT</label><input type="text" id="wp_rut" placeholder="12.345.678-9" maxlength="12"></div>
+        <div class="fg"><label>Email</label><input type="email" id="wp_email" placeholder="correo@ejemplo.cl"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" id="wp_wa" placeholder="+56 9 1234 5678"></div>
+        <button class="bpay" id="btnWP">🔒 Pagar con WebPay Plus</button>
+        <div style="text-align:center;font-size:9px;color:var(--gr);margin-top:4px;">🔒 SSL · Transbank Chile</div>
+      </div>
+    </div>
+    <div id="tab-tf" style="display:none;">
+      <div class="card"><h3>🏦 Transferencia en Pesos CLP</h3>
+        <div class="bbi" id="bancoCLPbox">
+          <div class="br"><span class="bl">Banco</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_banco">Banco BCI</span><button class="cpb" id="cp_banco">Copiar</button></div></div>
+          <div class="br"><span class="bl">Tipo</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_tipo">Cta. Corriente</span><button class="cpb" id="cp_tipo">Copiar</button></div></div>
+          <div class="br"><span class="bl">N° Cuenta</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_cuenta">123-456789-0</span><button class="cpb" id="cp_cuenta">Copiar</button></div></div>
+          <div class="br"><span class="bl">RUT</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_rut">76.123.456-7</span><button class="cpb" id="cp_rut">Copiar</button></div></div>
+          <div class="br"><span class="bl">Razón Social</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_razon">Sa&amp;Se Spa</span><button class="cpb" id="cp_razon">Copiar</button></div></div>
+          <div class="br"><span class="bl">Email</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_email">pagos@sase.cl</span><button class="cpb" id="cp_email">Copiar</button></div></div>
+        </div>
+        <button class="bwa2" id="btnNotif">💬 Notificar pago por WhatsApp</button>
+      </div>
+    </div>
+    <div id="tab-usd" style="display:none;">
+      <div class="card"><h3>🇺🇸 Pago en Dólares (USD)</h3>
+        <div style="background:rgba(26,58,92,.06);border-radius:6px;padding:7px;font-size:10px;color:var(--p);margin-bottom:8px;"><strong>Mensual:</strong> ~USD 10 &nbsp;|&nbsp; <strong>Anual:</strong> ~USD 90</div>
+        <div class="bbi">
+          <div class="br"><span class="bl">SWIFT/BIC</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_swift">BCIECLRM</span><button class="cpb" id="cp_swift">Copiar</button></div></div>
+          <div class="br"><span class="bl">Cuenta USD</span><div style="display:flex;align-items:center;gap:5px;"><span class="bv" id="disp_cusd">USD-98765432</span><button class="cpb" id="cp_cusd">Copiar</button></div></div>
+          <div class="br"><span class="bl">Beneficiario</span><span class="bv" id="disp_benef">Sa&amp;Se Spa</span></div>
+        </div>
+        <div class="fg"><label>Nombre</label><input type="text" id="usd_nom" placeholder="John Smith"></div>
+        <div class="fg"><label>Email</label><input type="email" id="usd_email" placeholder="your@email.com"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" id="usd_wa" placeholder="+1 555 0000"></div>
+        <button class="bpay" id="btnUSD">🌍 Confirmar pago USD</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+
+<div class="scr" id="admin">
+  <div class="atb"><span>🔐 Panel Administrador</span><button class="bkb" id="btnAdmGo" style="background:rgba(255,255,255,.2);">Ir al Menú</button></div>
+  <div class="ca">
+    <div style="background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.28);border-radius:7px;padding:8px;font-size:11px;color:#922b21;margin-bottom:10px;">🔐 Sesión: <strong>alejsep</strong> · Administrador</div>
+    <div class="admtabs">
+      <button class="at active" data-atab="mat">🧱 Materiales</button>
+      <button class="at" data-atab="serv">💼 Servicios</button>
+      <button class="at" data-atab="banco">🏦 Banco</button>
+      <button class="at" data-atab="users">👥 Usuarios</button>
+      <button class="at" data-atab="rep">📊 Reportes</button>
+    </div>
+    <div class="atp active" id="adm-mat">
+      <div class="card"><h3>🧱 Materiales Térmicos</h3>
+        <p style="font-size:10px;color:var(--gr);margin-bottom:9px;">Edita nombre, λ y espesor. Cambios se aplican inmediatamente.</p>
+        <div id="admMatList"></div>
+        <button class="addb" id="btnAddMat">+ Nuevo material</button>
+        <button class="savb" id="btnSaveMat" style="width:100%;margin-top:8px;padding:10px;">💾 Guardar materiales</button>
+      </div>
+    </div>
+    <div class="atp" id="adm-serv" style="display:none;">
+      <div class="card"><h3>💼 Precios de Servicios</h3>
+        <div id="admServList"></div>
+        <button class="savb" id="btnSaveServ" style="width:100%;margin-top:8px;padding:10px;">💾 Guardar servicios</button>
+      </div>
+    </div>
+    <div class="atp" id="adm-banco" style="display:none;">
+      <div class="card"><h3>🏦 Datos Bancarios y Empresa</h3>
+        <p style="font-size:10px;color:var(--gr);margin-bottom:9px;">Se aplican automáticamente en todas las pantallas de pago y reportes.</p>
+        <h4>🏛️ Empresa</h4>
+        <div class="row2">
+          <div class="fg"><label>Nombre empresa</label><input type="text" id="adm_empresa" placeholder="Sa&amp;Se Spa"></div>
+          <div class="fg"><label>RUT empresa</label><input type="text" id="adm_rutEmp" placeholder="76.123.456-7"></div>
+        </div>
+        <div class="fg"><label>Giro comercial</label><input type="text" id="adm_giro" placeholder="Servicios de Ingeniería y Arquitectura"></div>
+        <div class="fg"><label>Dirección</label><input type="text" id="adm_dir" placeholder="Av. Principal 123, Santiago, Chile"></div>
+        <h4>💳 Cuenta CLP</h4>
+        <div class="row2">
+          <div class="fg"><label>Banco</label><input type="text" id="adm_banco" placeholder="Banco BCI"></div>
+          <div class="fg"><label>Tipo de cuenta</label><input type="text" id="adm_tipo" placeholder="Cuenta Corriente"></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>N° Cuenta</label><input type="text" id="adm_cuenta" placeholder="123-456789-0"></div>
+          <div class="fg"><label>RUT titular</label><input type="text" id="adm_rut" placeholder="76.123.456-7"></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Razón social</label><input type="text" id="adm_razon" placeholder="Sa&amp;Se Spa"></div>
+          <div class="fg"><label>Email notif.</label><input type="email" id="adm_email" placeholder="pagos@sase.cl"></div>
+        </div>
+        <h4>🌍 Cuenta USD</h4>
+        <div class="row2">
+          <div class="fg"><label>SWIFT/BIC</label><input type="text" id="adm_swift" placeholder="BCIECLRM"></div>
+          <div class="fg"><label>Cuenta USD</label><input type="text" id="adm_cusd" placeholder="USD-98765432"></div>
+        </div>
+        <button class="savb" id="btnSaveBanco" style="width:100%;margin-top:8px;padding:10px;font-size:12px;">💾 Guardar y Actualizar en App</button>
+      </div>
+    </div>
+    <div class="atp" id="adm-users" style="display:none;">
+      <div class="card"><h3>👥 Usuarios</h3>
+        <p style="font-size:10px;color:var(--gr);margin-bottom:9px;">Usuarios registrados. Contraseña de 16 dígitos enviada por WhatsApp al crear la cuenta.</p>
+        <div id="admUsersList"></div>
+        <button class="addb" id="btnAddUser">+ Crear usuario manualmente</button>
+        <button class="savb" id="btnSaveUsers" style="width:100%;margin-top:8px;padding:10px;">💾 Guardar cambios</button>
+      </div>
+    </div>
+    <div class="atp" id="adm-rep" style="display:none;">
+      <div class="card"><h3>📊 Reportes Imprimibles</h3>
+        <div style="background:rgba(26,58,92,.06);border-radius:8px;padding:12px;margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;color:var(--p);margin-bottom:4px;">📋 Reporte de Usuarios</div>
+          <p style="font-size:11px;color:#444;margin-bottom:8px;">Listado completo con datos personales, plan y pagos. Formato tabla + texto tabulado para Excel.</p>
+          <button class="savb" id="btnRepUsers" style="width:100%;padding:10px;background:var(--p);">📋 Generar Reporte Usuarios</button>
+        </div>
+        <div style="background:rgba(39,174,96,.06);border:1px solid rgba(39,174,96,.25);border-radius:8px;padding:12px;margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;color:#1e6b3a;margin-bottom:4px;">🧾 Reporte Tributario SII</div>
+          <p style="font-size:11px;color:#444;margin-bottom:5px;line-height:1.55;">Ingresos con desglose neto/IVA 19% según normativa SII Chile. Incluye datos para F29 y F22.</p>
+          <ul style="font-size:11px;color:#444;margin:4px 0 8px 13px;line-height:1.65;"><li>RUT y giro del contribuyente</li><li>Detalle por cliente con fecha y boleta</li><li>Neto · IVA 19% · Total bruto</li><li>Exportable a Excel (tabulado)</li></ul>
+          <button class="savb" id="btnRepSII" style="width:100%;padding:10px;background:#1e6b3a;">🧾 Generar Reporte SII</button>
+        </div>
+        <div style="background:rgba(200,168,64,.08);border:1px solid rgba(200,168,64,.28);border-radius:7px;padding:9px;font-size:10px;color:#7a6010;">⚠️ Estos reportes son de apoyo interno. Valida siempre con tu contador y en www.sii.cl</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+
+<div class="mover" id="sucModal">
+  <div class="mbox">
+    <div style="font-size:30px;">🎉</div>
+    <h3 style="color:var(--p);margin:5px 0 3px;">¡Cuenta creada!</h3>
+    <p style="font-size:10px;color:var(--gr);margin-bottom:8px;" id="sucDesc">Tu acceso está listo</p>
+    <div style="font-size:10px;color:var(--gr);margin-bottom:2px;">Tu usuario:</div>
+    <div style="background:var(--lt);border-radius:7px;padding:7px;font-size:13px;font-weight:700;color:var(--p);margin-bottom:6px;" id="sucUser"></div>
+    <div style="font-size:10px;color:var(--gr);margin-bottom:2px;">Contraseña (16 dígitos):</div>
+    <div class="acode" id="authCode">----------------</div>
+    <div style="font-size:10px;color:var(--gr);margin-bottom:2px;" id="authPlan"></div>
+    <div style="font-size:10px;color:var(--r);font-weight:600;margin-bottom:4px;">⚠️ Guarda esta contraseña</div>
+    <button class="bwa3" id="btnConfWA">💬 Enviar por WhatsApp</button>
+    <button class="bcls" id="btnCloseMod">Cerrar</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// DATOS GLOBALES
+// ============================================================
+var ZONAS=[
+  {id:'A',color:'#c0392b',n:'Zona A',desc:'Árida Norte',cits:'Arica, Iquique',techo:{U:.47,Rt:2.13},muro:{U:1.70,Rt:.59},piso:{U:.86,Rt:1.16},puerta:{U:3.00},ventU:4.20},
+  {id:'B',color:'#e67e22',n:'Zona B',desc:'Altiplánica',cits:'Putre, S.Pedro',techo:{U:.28,Rt:3.57},muro:{U:.60,Rt:1.67},piso:{U:.50,Rt:2.00},puerta:{U:2.00},ventU:2.60},
+  {id:'C',color:'#d4ac0d',n:'Zona C',desc:'Semiárida',cits:'Antofagasta, Calama',techo:{U:.47,Rt:2.13},muro:{U:1.70,Rt:.59},piso:{U:.70,Rt:1.43},puerta:{U:3.00},ventU:4.20},
+  {id:'D',color:'#27ae60',n:'Zona D',desc:'Mediterránea N.',cits:'La Serena, Valparaíso',techo:{U:.33,Rt:3.03},muro:{U:.80,Rt:1.25},piso:{U:.60,Rt:1.67},puerta:{U:2.50},ventU:2.80},
+  {id:'E',color:'#2980b9',n:'Zona E',desc:'Mediterránea Int.',cits:'Santiago, Talca',techo:{U:.33,Rt:3.03},muro:{U:.60,Rt:1.67},piso:{U:.55,Rt:1.82},puerta:{U:2.20},ventU:2.60},
+  {id:'F',color:'#8e44ad',n:'Zona F',desc:'Templada Húmeda',cits:'Concepción, Temuco',techo:{U:.28,Rt:3.57},muro:{U:.45,Rt:2.22},piso:{U:.45,Rt:2.22},puerta:{U:2.00},ventU:2.30},
+  {id:'G',color:'#1abc9c',n:'Zona G',desc:'Oceánica Sur',cits:'Valdivia, Pto.Montt',techo:{U:.21,Rt:4.76},muro:{U:.35,Rt:2.86},piso:{U:.35,Rt:2.86},puerta:{U:1.80},ventU:2.00},
+  {id:'H',color:'#34495e',n:'Zona H',desc:'Austral',cits:'Coyhaique',techo:{U:.17,Rt:5.88},muro:{U:.28,Rt:3.57},piso:{U:.30,Rt:3.33},puerta:{U:1.60},ventU:1.80},
+  {id:'I',color:'#1a1a2e',n:'Zona I',desc:'Subpolar',cits:'Punta Arenas',techo:{U:.14,Rt:7.14},muro:{U:.22,Rt:4.55},piso:{U:.25,Rt:4.00},puerta:{U:1.40},ventU:1.60}
+];
+
+var BANCO={
+  banco:'Banco BCI',tipo:'Cuenta Corriente',cuenta:'123-456789-0',
+  rut:'76.123.456-7',razon:'Sa&Se Spa',email:'pagos@sase.cl',
+  swift:'BCIECLRM',cuentaUSD:'USD-98765432',
+  empresa:'Sa&Se Spa',rutEmp:'76.123.456-7',
+  giro:'Servicios de Ingeniería y Arquitectura',
+  dir:'Av. Principal 123, Santiago, Chile'
+};
+
+var MATERIALES=[
+  {nombre:'Lana vidrio 8 kg/m³',lambda:0.042,esp:80},
+  {nombre:'Lana vidrio 14 kg/m³',lambda:0.038,esp:100},
+  {nombre:'Lana mineral/roca 32kg',lambda:0.034,esp:80},
+  {nombre:'EPS 10 kg/m³',lambda:0.040,esp:80},
+  {nombre:'EPS 20 kg/m³',lambda:0.035,esp:80},
+  {nombre:'XPS Extruido',lambda:0.034,esp:60},
+  {nombre:'PIR Poliisocianurato',lambda:0.023,esp:50},
+  {nombre:'PUR Poliuretano',lambda:0.025,esp:50},
+  {nombre:'Hormigón armado G25',lambda:1.750,esp:150},
+  {nombre:'Ladrillo fiscal',lambda:0.810,esp:140},
+  {nombre:'Bloque hormigón hueco',lambda:0.560,esp:190},
+  {nombre:'Madera Pino Radiata',lambda:0.120,esp:90},
+  {nombre:'Yeso-cartón/Volcanita',lambda:0.180,esp:10},
+  {nombre:'Fibrocemento/SmartPanel',lambda:0.350,esp:8},
+  {nombre:'Mortero/Estuco',lambda:0.870,esp:25},
+  {nombre:'OSB',lambda:0.130,esp:11},
+  {nombre:'Adobe/Tierra cruda',lambda:0.650,esp:300}
+];
+
+var SERVICIOS=[
+  {nombre:'Planimetría básica (hasta 100 m²)',precio:'$350.000',detalle:'Planos + memoria'},
+  {nombre:'Planimetría completa + especialidades',precio:'$650.000',detalle:'Arq. + estructural + sanitario + eléctrico'},
+  {nombre:'ITO Mensual (visita semanal)',precio:'$180.000',detalle:'4 visitas + informe'},
+  {nombre:'ITO por visita',precio:'$65.000',detalle:'Visita + informe técnico'},
+  {nombre:'Evaluación Energética CEV',precio:'$250.000',detalle:'Certificado CEV + memoria térmica'},
+  {nombre:'Construcción nueva (por m²)',precio:'$575.000',detalle:'Estándar medio'}
+];
+
+var USERS={
+  'alejsep':{pass:'Aaakp1105',plan:'admin',active:true,nombre:'Administrador',rut:'',email:'',tel:'',pagos:[]}
+};
+
+var COSTO_REGION={
+  'Arica y Parinacota':{eco:380000,medio:560000,alto:920000},
+  'Tarapacá':{eco:390000,medio:570000,alto:930000},
+  'Antofagasta':{eco:420000,medio:620000,alto:980000},
+  'Atacama':{eco:400000,medio:590000,alto:950000},
+  'Coquimbo':{eco:360000,medio:530000,alto:860000},
+  'Valparaíso':{eco:370000,medio:545000,alto:880000},
+  'Metropolitana':{eco:390000,medio:575000,alto:950000},
+  'OHiggins':{eco:355000,medio:520000,alto:840000},
+  'Maule':{eco:345000,medio:510000,alto:820000},
+  'Nuble':{eco:340000,medio:500000,alto:810000},
+  'Biobio':{eco:345000,medio:510000,alto:820000},
+  'Araucania':{eco:360000,medio:530000,alto:850000},
+  'LosRios':{eco:370000,medio:545000,alto:870000},
+  'LosLagos':{eco:380000,medio:565000,alto:900000},
+  'Aysen':{eco:440000,medio:650000,alto:1050000},
+  'Magallanes':{eco:480000,medio:710000,alto:1150000}
+};
+
+var MO=[
+  {o:'Albañil/Maestro 1ª',b:55000,n:1.20,r:1.10,s:1.05,a:1.30},
+  {o:'Gasfíter SEC',b:58000,n:1.22,r:1.12,s:1.06,a:1.32},
+  {o:'Electricista SEC',b:60000,n:1.22,r:1.12,s:1.06,a:1.32},
+  {o:'Carpintero',b:52000,n:1.18,r:1.10,s:1.05,a:1.28},
+  {o:'Maestro de obra',b:75000,n:1.25,r:1.15,s:1.08,a:1.35},
+  {o:'Jornal',b:35000,n:1.15,r:1.08,s:1.02,a:1.22}
+];
+
+// ============================================================
+// ESTADO
+// ============================================================
+var currentUser=null;
+var selZona=null;
+var activePlan='mensual';
+var curWA='';
+var presData={};
+var selTipo='nueva';
+var presStep=1;
+
+// ============================================================
+// UTILIDADES
+// ============================================================
+function go(id){
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('active');s.style.display='none';});
+  var s=document.getElementById(id);
+  if(s){s.style.display='flex';s.classList.add('active');}
+  if(id==='consulta')setTimeout(function(){var a=document.getElementById('cArea');if(a)a.scrollTop=a.scrollHeight;},80);
+}
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._t);t._t=setTimeout(function(){t.style.display='none';},2500);
+}
+function fmt(n){return '$'+Math.round(n).toLocaleString('es-CL');}
+function rad(d){return d*Math.PI/180;}
+function deg(r){return r*180/Math.PI;}
+function genPass16(){
+  var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#!';
+  var p='';for(var i=0;i<16;i++)p+=c[Math.floor(Math.random()*c.length)];return p;
+}
+function genUser(name){
+  var n=(name||'user').toLowerCase().replace(/[^a-z0-9]/g,'').substring(0,7);
+  return (n||'user')+(Math.floor(Math.random()*900)+100);
+}
+
+// ============================================================
+// LOGIN
+// ============================================================
+function doLogin(u,p){
+  if(USERS[u]&&USERS[u].pass===p&&USERS[u].active){
+    currentUser={user:u,plan:USERS[u].plan,isAdmin:(u==='alejsep')};
+    document.getElementById('menuUser').textContent='Usuario: '+u+' · '+USERS[u].plan;
+    var amc=document.getElementById('admin-mc');
+    if(currentUser.isAdmin&&!amc){
+      var g=document.getElementById('mgrid');
+      var d=document.createElement('div');
+      d.className='mc';d.id='admin-mc';d.style.borderTopColor='#e74c3c';
+      d.innerHTML='<div class="ico">🔐</div><h3>Panel Admin</h3><p>Solo administrador</p>';
+      d.addEventListener('click',function(){renderAdmin();go('admin');});
+      g.appendChild(d);
+    }else if(!currentUser.isAdmin&&amc){amc.remove();}
+    return true;
+  }
+  return false;
+}
+
+// ============================================================
+// ZONA PICKER
+// ============================================================
+function renderZonePicker(){
+  var h='';
+  ZONAS.forEach(function(z){
+    h+='<div class="zpb" data-zid="'+z.id+'" style="border-color:'+z.color+';"><div class="zid" style="color:'+z.color+';">'+z.n+'</div><div class="zci">'+z.cits.split(',')[0]+'</div></div>';
+  });
+  document.getElementById('zpick').innerHTML=h;
+  document.querySelectorAll('.zpb').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.zpb').forEach(function(x){x.classList.remove('sel');x.style.background='';x.style.color='';});
+      b.classList.add('sel');b.style.background=b.style.borderColor;b.style.color='#fff';
+      var z=ZONAS.find(function(x){return x.id===b.getAttribute('data-zid');});
+      selZona=z;
+      var box=document.getElementById('zbadge');
+      box.style.display='block';box.style.background=z.color;
+      box.innerHTML='<strong>'+z.n+' — '+z.desc+'</strong> · '+z.cits+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;font-size:10px;">'+
+        '<span>🏠 Techo≤<b>'+z.techo.U+'</b></span><span>🧱 Muro≤<b>'+z.muro.U+'</b></span>'+
+        '<span>🏗️ Piso≤<b>'+z.piso.U+'</b></span><span>🪟 Ventana≤<b>'+z.ventU+'</b></span>'+
+        '<span>🚪 Puerta≤<b>'+z.puerta.U+'</b></span></div>';
+    });
+  });
+}
+
+// ============================================================
+// VENTANAS — 6 tipos
+// ============================================================
+function initVentanas(){
+  var tipos=[
+    {lbl:'Tipo 1 — Principal',uDef:'2.80',qDef:'4'},
+    {lbl:'Tipo 2 — Secundaria',uDef:'4.20',qDef:'0'},
+    {lbl:'Tipo 3 — Baño',uDef:'2.80',qDef:'0'},
+    {lbl:'Tipo 4 — Especial',uDef:'2.00',qDef:'0'},
+    {lbl:'Tipo 5 — Claraboya',uDef:'1.60',qDef:'0'},
+    {lbl:'Tipo 6 — Fijo/Paño',uDef:'2.40',qDef:'0'}
+  ];
+  var c=document.getElementById('ventiposcont');c.innerHTML='';
+  tipos.forEach(function(t,i){
+    var div=document.createElement('div');
+    div.style.cssText='background:var(--lt);border-radius:7px;padding:9px;margin-bottom:7px;';
+    div.innerHTML='<div style="font-size:11px;font-weight:700;color:var(--p);margin-bottom:6px;">'+t.lbl+'</div>'+
+      '<div class="row3">'+
+        '<div class="fg"><label>Ancho (m)</label><input type="number" class="vt-a" value="1.0" step="0.01" min="0.1"></div>'+
+        '<div class="fg"><label>Alto (m)</label><input type="number" class="vt-h" value="1.2" step="0.01" min="0.1"></div>'+
+        '<div class="fg"><label>Cantidad</label><input type="number" class="vt-q" value="'+t.qDef+'" min="0" max="50"></div>'+
+      '</div>'+
+      '<div class="row2">'+
+        '<div class="fg"><label>Tipo de vidrio</label>'+
+        '<select class="vt-u">'+
+          '<option value="6.0">Vidrio simple 4mm (U=6.0)</option>'+
+          '<option value="4.20" '+(t.uDef==='4.20'?'selected':'')+'>Vidrio simple 6mm (U=4.2)</option>'+
+          '<option value="2.80" '+(t.uDef==='2.80'?'selected':'')+'>Termopanel doble (U=2.80)</option>'+
+          '<option value="2.40" '+(t.uDef==='2.40'?'selected':'')+'>Termopanel low-e (U=2.40)</option>'+
+          '<option value="2.00" '+(t.uDef==='2.00'?'selected':'')+'>Termopanel bajo-e (U=2.00)</option>'+
+          '<option value="1.60" '+(t.uDef==='1.60'?'selected':'')+'>Termopanel triple (U=1.60)</option>'+
+          '<option value="1.20">Cuádruple vidrio (U=1.20)</option>'+
+        '</select></div>'+
+        '<div class="fg"><label>Orientación</label>'+
+        '<select class="vt-or"><option value="N">Norte</option><option value="S">Sur</option><option value="E">Este</option><option value="O">Oeste</option><option value="OGT">OGT</option></select>'+
+        '</div>'+
+      '</div>';
+    c.appendChild(div);
+  });
+}
+
+// ============================================================
+// CALCULADORA ENVOLVENTE
+// ============================================================
+function calcEnvolvente(){
+  if(!selZona){toast('⚠️ Selecciona primero la Zona Climática');return;}
+  var z=selZona;
+  var Rsi=0.13,Rse=0.04;
+  var html='<div class="rwrap"><h3>📊 Envolvente Térmica — Zona '+z.id+' ('+z.desc+')</h3>'+
+    '<p style="font-size:10px;color:rgba(255,255,255,.7);margin-bottom:10px;">OGUC Art.4.1.10 · NCh853 · CEV · Nov.2025</p>';
+  var allOk=true;
+
+  // MUROS
+  var murMatP=document.getElementById('mur_mat').value.split(',');
+  var murLam=parseFloat(murMatP[0])||0.810;
+  var murEsp=parseFloat(document.getElementById('mur_esp').value)||140;
+  var murAlto=parseFloat(document.getElementById('mur_alto').value)||2.4;
+  var murLargo=parseFloat(document.getElementById('mur_largo').value)||0;
+  var nVen=parseInt(document.getElementById('mur_nven').value)||0;
+  var aVen=parseFloat(document.getElementById('mur_aven').value)||1.0;
+  var hVen=parseFloat(document.getElementById('mur_hven').value)||1.2;
+  var nPrt=parseInt(document.getElementById('mur_nprt').value)||0;
+  var aPrt=parseFloat(document.getElementById('mur_aprt').value)||0.9;
+  var hPrt=parseFloat(document.getElementById('mur_hprt').value)||2.1;
+  var aBruta=murAlto*murLargo;
+  var aVanos=(nVen*aVen*hVen)+(nPrt*aPrt*hPrt);
+  var aNeta=Math.max(0,aBruta-aVanos);
+  var murAisP=document.getElementById('mur_ais').value.split(',');
+  var murAisLam=parseFloat(murAisP[0])||0;
+  var murAisEsp=parseFloat(document.getElementById('mur_ais_esp').value)||parseFloat(murAisP[1])||0;
+  var murRevP=document.getElementById('mur_rev').value.split(',');
+  var murRevLam=parseFloat(murRevP[0])||0;
+  var murRevEsp=parseFloat(murRevP[1])||0;
+  var Rtm=Rsi+Rse+(murEsp/1000)/murLam;
+  if(murAisLam>0&&murAisEsp>0)Rtm+=(murAisEsp/1000)/murAisLam;
+  if(murRevLam>0&&murRevEsp>0)Rtm+=(murRevEsp/1000)/murRevLam;
+  var Um=1/Rtm;
+  var mOk=Um<=z.muro.U;if(!mOk)allOk=false;
+  html+='<div class="rel"><h4>🧱 Muros Perimetrales</h4>';
+  if(murLargo>0){
+    html+='<div class="rrow"><span class="rl">Área bruta</span><span class="rv">'+aBruta.toFixed(2)+' m²</span></div>'+
+          '<div class="rrow"><span class="rl">Vanos ('+nVen+'v+'+nPrt+'p)</span><span class="rv">−'+aVanos.toFixed(2)+' m²</span></div>'+
+          '<div class="rrow"><span class="rl">Área neta</span><span class="rv">'+aNeta.toFixed(2)+' m²</span></div>';
+  }
+  html+='<div class="rrow"><span class="rl">Estructura ('+murEsp+'mm λ='+murLam+')</span><span class="rv">R='+((murEsp/1000)/murLam).toFixed(3)+'</span></div>';
+  if(murAisLam>0&&murAisEsp>0)html+='<div class="rrow"><span class="rl">Aislación ('+murAisEsp+'mm λ='+murAisLam+')</span><span class="rv">R='+((murAisEsp/1000)/murAisLam).toFixed(3)+'</span></div>';
+  if(murRevLam>0&&murRevEsp>0)html+='<div class="rrow"><span class="rl">Revestimiento ('+murRevEsp+'mm)</span><span class="rv">R='+((murRevEsp/1000)/murRevLam).toFixed(3)+'</span></div>';
+  html+='<div class="rrow"><span class="rl"><b>Rt total</b></span><span class="rv"><b>'+Rtm.toFixed(3)+' m²K/W</b></span></div>';
+  html+='<div class="rrow"><span class="rl"><b>U calculado</b></span><span class="rv"><b>'+Um.toFixed(3)+' W/m²K</b></span></div>';
+  html+='<div class="rrow"><span class="rl">U máx. Zona '+z.id+'</span><span class="rv">'+z.muro.U+'</span></div>';
+  html+=mOk
+    ?'<div class="cok">✅ <b>MURO CUMPLE OGUC — Zona '+z.id+'</b><br>U='+Um.toFixed(3)+' ≤ '+z.muro.U+' W/m²K. Solución correcta según RT vigente Nov.2025. Apto para DOM y CEV.</div>'
+    :'<div class="cfail">❌ <b>MURO NO CUMPLE — Zona '+z.id+'</b><br>U='+Um.toFixed(3)+' > máx.'+z.muro.U+' W/m²K. Diferencia: '+(Um-z.muro.U).toFixed(3)+' W/m²K. Agrega o aumenta aislante. Rt mínimo exigido: '+z.muro.Rt+' m²K/W (Tabla 1 OGUC).</div>';
+  html+='</div>';
+
+  // CIELOS
+  var cieEP=document.getElementById('cie_est').value.split(',');
+  var cieCP=document.getElementById('cie_cub').value.split(',');
+  var cieIP=document.getElementById('cie_int').value.split(',');
+  var cieAP=document.getElementById('cie_ais').value.split(',');
+  var cieAE=parseFloat(document.getElementById('cie_ais_esp').value)||parseFloat(cieAP[1])||0;
+  var cL=parseFloat(document.getElementById('cie_largo').value)||0;
+  var cA=parseFloat(document.getElementById('cie_ancho').value)||0;
+  var Rtc=0.10+0.04+(parseFloat(cieEP[1])/1000)/parseFloat(cieEP[0])+(parseFloat(cieCP[1])/1000)/parseFloat(cieCP[0]);
+  if(parseFloat(cieIP[0])>0)Rtc+=(parseFloat(cieIP[1])/1000)/parseFloat(cieIP[0]);
+  if(parseFloat(cieAP[0])>0&&cieAE>0)Rtc+=(cieAE/1000)/parseFloat(cieAP[0]);
+  var Uc=1/Rtc;
+  var cOk=Uc<=z.techo.U;if(!cOk)allOk=false;
+  html+='<div class="rel"><h4>🏠 Techumbre / Cielo</h4>';
+  if(cL>0&&cA>0)html+='<div class="rrow"><span class="rl">Área</span><span class="rv">'+(cL*cA).toFixed(2)+' m²</span></div>';
+  html+='<div class="rrow"><span class="rl">Estructura ('+cieEP[1]+'mm)</span><span class="rv">R='+((parseFloat(cieEP[1])/1000)/parseFloat(cieEP[0])).toFixed(3)+'</span></div>';
+  html+='<div class="rrow"><span class="rl">Cubierta</span><span class="rv">R='+((parseFloat(cieCP[1])/1000)/parseFloat(cieCP[0])).toFixed(3)+'</span></div>';
+  if(parseFloat(cieIP[0])>0)html+='<div class="rrow"><span class="rl">Cielo interior</span><span class="rv">R='+((parseFloat(cieIP[1])/1000)/parseFloat(cieIP[0])).toFixed(3)+'</span></div>';
+  if(parseFloat(cieAP[0])>0&&cieAE>0)html+='<div class="rrow"><span class="rl">Aislación ('+cieAE+'mm)</span><span class="rv">R='+((cieAE/1000)/parseFloat(cieAP[0])).toFixed(3)+'</span></div>';
+  html+='<div class="rrow"><span class="rl"><b>Rt total</b></span><span class="rv"><b>'+Rtc.toFixed(3)+' m²K/W</b></span></div>';
+  html+='<div class="rrow"><span class="rl"><b>U calculado</b></span><span class="rv"><b>'+Uc.toFixed(3)+' W/m²K</b></span></div>';
+  html+='<div class="rrow"><span class="rl">U máx. Zona '+z.id+'</span><span class="rv">'+z.techo.U+'</span></div>';
+  html+=cOk
+    ?'<div class="cok">✅ <b>CIELO/TECHO CUMPLE — Zona '+z.id+'</b><br>U='+Uc.toFixed(3)+' ≤ '+z.techo.U+' W/m²K.</div>'
+    :'<div class="cfail">❌ <b>CIELO/TECHO NO CUMPLE — Zona '+z.id+'</b><br>U='+Uc.toFixed(3)+' > máx.'+z.techo.U+' W/m²K. Rt mínimo: '+z.techo.Rt+' m²K/W. Aumenta espesor de aislación.</div>';
+  html+='</div>';
+
+  // PISO
+  var pisCp=document.getElementById('pis_cim').value.split(',');
+  var pisMp=document.getElementById('pis_mat').value.split(',');
+  var pisAp=document.getElementById('pis_ais').value.split(',');
+  var pisAe=parseFloat(document.getElementById('pis_ais_esp').value)||parseFloat(pisAp[1])||0;
+  var pL=parseFloat(document.getElementById('pis_largo').value)||0;
+  var pA=parseFloat(document.getElementById('pis_ancho').value)||0;
+  var Rtp=0.17+0.17+(parseFloat(pisCp[1])/1000)/parseFloat(pisCp[0])+(parseFloat(pisMp[1])/1000)/parseFloat(pisMp[0]);
+  if(parseFloat(pisAp[0])>0&&pisAe>0)Rtp+=(pisAe/1000)/parseFloat(pisAp[0]);
+  var Up=1/Rtp;
+  var pOk=Up<=z.piso.U;if(!pOk)allOk=false;
+  html+='<div class="rel"><h4>🏗️ Piso Ventilado</h4>';
+  if(pL>0&&pA>0)html+='<div class="rrow"><span class="rl">Área</span><span class="rv">'+(pL*pA).toFixed(2)+' m²</span></div>';
+  html+='<div class="rrow"><span class="rl">Cimiento ('+pisCp[1]+'mm)</span><span class="rv">R='+((parseFloat(pisCp[1])/1000)/parseFloat(pisCp[0])).toFixed(3)+'</span></div>';
+  html+='<div class="rrow"><span class="rl">Piso ('+pisMp[1]+'mm)</span><span class="rv">R='+((parseFloat(pisMp[1])/1000)/parseFloat(pisMp[0])).toFixed(3)+'</span></div>';
+  if(parseFloat(pisAp[0])>0&&pisAe>0)html+='<div class="rrow"><span class="rl">Aislación ('+pisAe+'mm)</span><span class="rv">R='+((pisAe/1000)/parseFloat(pisAp[0])).toFixed(3)+'</span></div>';
+  html+='<div class="rrow"><span class="rl"><b>Rt total</b></span><span class="rv"><b>'+Rtp.toFixed(3)+' m²K/W</b></span></div>';
+  html+='<div class="rrow"><span class="rl"><b>U calculado</b></span><span class="rv"><b>'+Up.toFixed(3)+' W/m²K</b></span></div>';
+  html+='<div class="rrow"><span class="rl">U máx. Zona '+z.id+'</span><span class="rv">'+z.piso.U+'</span></div>';
+  html+=pOk
+    ?'<div class="cok">✅ <b>PISO CUMPLE — Zona '+z.id+'</b><br>U='+Up.toFixed(3)+' ≤ '+z.piso.U+' W/m²K.</div>'
+    :'<div class="cfail">❌ <b>PISO NO CUMPLE — Zona '+z.id+'</b><br>U='+Up.toFixed(3)+' > máx.'+z.piso.U+' W/m²K. Agrega aislación bajo el piso (EPS 20kg/XPS resistente a humedad).</div>';
+  html+='</div>';
+
+  // VENTANAS
+  var rows=document.querySelectorAll('#ventiposcont > div');
+  var vTotal=0,vOkAll=true,vDetalles=[];
+  rows.forEach(function(row){
+    var q=parseInt(row.querySelector('.vt-q').value)||0;
+    if(q<=0)return;
+    var a=parseFloat(row.querySelector('.vt-a').value)||1.0;
+    var h2=parseFloat(row.querySelector('.vt-h').value)||1.2;
+    var u=parseFloat(row.querySelector('.vt-u').value);
+    var or=row.querySelector('.vt-or').value;
+    var area=a*h2*q;vTotal+=area;
+    var ok=u<=z.ventU;if(!ok){vOkAll=false;allOk=false;}
+    vDetalles.push({q:q,a:a,h:h2,u:u,or:or,area:area,ok:ok});
+  });
+  html+='<div class="rel"><h4>🪟 Ventanas ('+vDetalles.length+' tipos · '+vTotal.toFixed(2)+' m²)</h4>';
+  if(vDetalles.length===0){
+    html+='<div class="rrow"><span class="rl">Sin ventanas ingresadas</span><span class="rv">—</span></div>';
+  } else {
+    vDetalles.forEach(function(v,i){
+      html+='<div class="rrow"><span class="rl">T'+(i+1)+': '+v.q+'und '+v.a+'×'+v.h+'m '+v.or+'</span><span class="rv">U='+v.u+' '+(v.ok?'✅':'❌')+'</span></div>';
+    });
+    html+='<div class="rrow"><span class="rl">U máx. Zona '+z.id+'</span><span class="rv">'+z.ventU+' W/m²K</span></div>';
+    html+=vOkAll
+      ?'<div class="cok">✅ <b>VENTANAS CUMPLEN U — Zona '+z.id+'</b><br>Todos los tipos tienen U ≤ '+z.ventU+' W/m²K. Verifica también % máx. vidriado por orientación (Tabla 3 OGUC 2025).</div>'
+      :'<div class="cfail">❌ <b>VENTANAS NO CUMPLEN — Zona '+z.id+'</b><br>U máx: '+z.ventU+' W/m²K. Cambia los tipos marcados ❌.</div>';
+  }
+  html+='</div>';
+
+  // PUERTAS
+  var prtU=parseFloat(document.getElementById('prt_tipo').value);
+  var prtA=parseFloat(document.getElementById('prt_ancho').value)||0.9;
+  var prtH=parseFloat(document.getElementById('prt_alto').value)||2.1;
+  var prtQ=parseInt(document.getElementById('prt_cant').value)||1;
+  var prtOk=prtU<=z.puerta.U;if(!prtOk)allOk=false;
+  html+='<div class="rel"><h4>🚪 Puertas Opacas</h4>';
+  html+='<div class="rrow"><span class="rl">'+prtQ+' puertas '+prtA+'×'+prtH+'m</span><span class="rv">'+(prtA*prtH*prtQ).toFixed(2)+' m²</span></div>';
+  html+='<div class="rrow"><span class="rl"><b>U puerta</b></span><span class="rv"><b>'+prtU+' W/m²K</b></span></div>';
+  html+='<div class="rrow"><span class="rl">U máx. Zona '+z.id+'</span><span class="rv">'+z.puerta.U+' W/m²K</span></div>';
+  html+=prtOk
+    ?'<div class="cok">✅ <b>PUERTAS CUMPLEN — Zona '+z.id+'</b><br>U='+prtU+' ≤ '+z.puerta.U+' W/m²K.</div>'
+    :'<div class="cfail">❌ <b>PUERTAS NO CUMPLEN — Zona '+z.id+'</b><br>U='+prtU+' > máx.'+z.puerta.U+' W/m²K. Reemplaza por puerta con núcleo aislante o termoacústica.</div>';
+  html+='</div>';
+
+  // RESUMEN
+  html+='<div class="rtotal">'+
+    '<div style="font-size:11px;color:var(--s);font-weight:700;margin-bottom:5px;">RESUMEN ENVOLVENTE</div>'+
+    '<div style="font-size:10px;color:rgba(255,255,255,.85);">'+
+    '🧱 U muro='+Um.toFixed(3)+' '+(mOk?'✅':'❌')+'&nbsp; '+
+    '🏠 U techo='+Uc.toFixed(3)+' '+(cOk?'✅':'❌')+'&nbsp; '+
+    '🏗️ U piso='+Up.toFixed(3)+' '+(pOk?'✅':'❌')+'</div></div>';
+  html+=allOk
+    ?'<div class="cok" style="font-size:12px;margin-top:9px;">🏆 <b>ENVOLVENTE COMPLETA CUMPLE OGUC Art.4.1.10 — Zona '+z.id+'</b><br>Todos los elementos cumplen. Apto para Permiso de Edificación DOM y Calificación Energética CEV (Ley 21.305).</div>'
+    :'<div class="cfail" style="font-size:12px;margin-top:9px;">⚠️ <b>ENVOLVENTE NO CUMPLE — Zona '+z.id+'</b><br>Corrige los elementos marcados ❌ antes de solicitar permiso. Ver recomendaciones en cada elemento.</div>';
+  html+='</div>';
+
+  var el=document.getElementById('envResult');
+  el.style.display='block';el.innerHTML=html;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ============================================================
+// SOLAR
+// ============================================================
+function geocode(city){
+  document.getElementById('geoStatus').textContent='🔍 Buscando coordenadas...';
+  var url='https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(city+', Chile')+'&format=json&limit=1&accept-language=es';
+  fetch(url).then(function(r){return r.json();}).then(function(d){
+    if(d&&d.length>0){
+      var lat=parseFloat(d[0].lat),lon=parseFloat(d[0].lon);
+      document.getElementById('sol_lat').value=lat.toFixed(4);
+      document.getElementById('sol_lon').value=lon.toFixed(4);
+      document.getElementById('geoStatus').textContent='✅ '+lat.toFixed(4)+'°, '+lon.toFixed(4)+'° — '+d[0].display_name.split(',')[0];
+      var f=document.getElementById('sol_fecha').value;
+      var h=document.getElementById('sol_hora').value||'12:00';
+      if(f)calcSolar(lat,lon,f,h);
+    }else{document.getElementById('geoStatus').textContent='⚠️ No encontrado. Ingresa coordenadas manualmente.';}
+  }).catch(function(){document.getElementById('geoStatus').textContent='⚠️ Error de conexión. Ingresa coordenadas manualmente.';});
+}
+
+function calcSolar(lat,lon,fecha,hora){
+  var parts=hora.split(':');
+  var d=new Date(fecha);
+  d.setHours(parseInt(parts[0]),parseInt(parts[1]),0,0);
+  if(isNaN(d.getTime())){toast('⚠️ Fecha inválida');return;}
+  var pos=SunCalc.getPosition(d,lat,lon);
+  var times=SunCalc.getTimes(d,lat,lon);
+  var az=((deg(pos.azimuth)+180)%360+360)%360;
+  var alt=deg(pos.altitude);
+  var zen=90-alt;
+  var dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+  var dir=dirs[Math.round(az/22.5)%16];
+  function fmtT(dt){if(!dt||isNaN(dt.getTime()))return '--:--';return dt.getHours()+':'+(dt.getMinutes()<10?'0':'')+dt.getMinutes();}
+  var latAbs=Math.abs(lat);
+  var angV=90-latAbs+23.45,angI=90-latAbs-23.45;
+  var profAlero=angV>5?(2.5/Math.tan(rad(angV))).toFixed(2):'N/A';
+  var yr=new Date().getFullYear();
+  var tbl='<table class="soltbl"><tr><th>Hora</th><th>Azimut°</th><th>Cénit°</th><th>Altitud°</th><th>Dir.</th><th>Sol</th></tr>';
+  for(var h2=5;h2<=21;h2++){
+    var dh=new Date(fecha);dh.setHours(h2,0,0,0);
+    var ph=SunCalc.getPosition(dh,lat,lon);
+    var azh=((deg(ph.azimuth)+180)%360+360)%360;
+    var alth=deg(ph.altitude);
+    var zenh=90-alth;
+    tbl+='<tr style="'+(h2%2===0?'background:rgba(255,255,255,.04);':'')+'">'+
+      '<td>'+h2+':00</td><td>'+azh.toFixed(1)+'</td><td>'+zenh.toFixed(1)+'</td>'+
+      '<td style="color:'+(alth>0?'#a8f5c8':'#ffa8a8')+';">'+alth.toFixed(1)+'</td>'+
+      '<td>'+dirs[Math.round(azh/22.5)%16]+'</td><td>'+(alth>0?'☀️':'🌙')+'</td></tr>';
+  }
+  tbl+='</table>';
+  var anf=[{n:'Solsticio verano (21 dic)',m:11,d:21},{n:'Equinoccio otoño (21 mar)',m:2,d:21},{n:'Solsticio invierno (21 jun)',m:5,d:21},{n:'Equinoccio primavera (21 sep)',m:8,d:21}];
+  var ann='<table class="soltbl"><tr><th>Fecha</th><th>Az.Mediodía</th><th>Alt.Mediodía</th><th>Cénit</th><th>Amanecer</th><th>Atardecer</th></tr>';
+  anf.forEach(function(f){
+    var fd=new Date(yr,f.m,f.d,12,0,0);
+    var pf=SunCalc.getPosition(fd,lat,lon);
+    var tf=SunCalc.getTimes(fd,lat,lon);
+    var azf=((deg(pf.azimuth)+180)%360+360)%360;
+    var altf=deg(pf.altitude);
+    ann+='<tr><td>'+f.n+'</td><td>'+azf.toFixed(1)+'°</td><td>'+altf.toFixed(1)+'°</td><td>'+(90-altf).toFixed(1)+'°</td><td>'+fmtT(tf.sunrise)+'</td><td>'+fmtT(tf.sunset)+'</td></tr>';
+  });
+  ann+='</table>';
+  var h='<div class="solbox">'+
+    '<h3>☀️ Posición Solar</h3>'+
+    '<div class="solgrid">'+
+      '<div class="soli"><div class="solv">'+az.toFixed(1)+'°</div><div class="soll">Azimut</div></div>'+
+      '<div class="soli"><div class="solv">'+zen.toFixed(1)+'°</div><div class="soll">Cénit</div></div>'+
+      '<div class="soli"><div class="solv">'+alt.toFixed(1)+'°</div><div class="soll">Altitud</div></div>'+
+      '<div class="soli"><div class="solv">'+dir+'</div><div class="soll">Dirección</div></div>'+
+    '</div>'+
+    '<div class="cmpw"><div class="cmp"><div class="cring">'+
+      '<span class="cn">N</span><span class="cs">S</span><span class="ce">E</span><span class="cw2">O</span>'+
+      '<div class="sarrow" style="transform:rotate('+(az-90)+'deg);"></div><div class="sdot"></div>'+
+    '</div></div></div>'+
+    '<div style="text-align:center;font-size:10px;color:rgba(255,255,255,.62);">🌅 '+fmtT(times.sunrise)+'  ·  ☀️ '+fmtT(times.solarNoon)+'  ·  🌇 '+fmtT(times.sunset)+'</div>'+
+    '<div class="albox">'+
+      '<span style="color:var(--s);font-weight:700;">📐 Cálculo de Aleros — Lat '+lat.toFixed(2)+'°'+(lat<0?' S':' N')+'</span><br>'+
+      '• Ángulo solar verano: <b>'+angV.toFixed(1)+'°</b> · Invierno: <b>'+angI.toFixed(1)+'°</b><br>'+
+      '• Profundidad alero recomendada (ventana 2.5m): <b style="font-size:15px;color:var(--s);">'+profAlero+' m</b><br>'+
+      '<span style="font-size:9px;opacity:.75;">'+(lat<0?'Chile (H.Sur): orientar ventanas al Norte para captar sol de invierno.':'Orientar ventanas al Sur.')+'</span>'+
+    '</div>'+
+  '</div>'+
+  '<div class="card"><h3>📊 Recorrido Solar (5:00–21:00)</h3>'+tbl+'</div>'+
+  '<div class="card"><h3>📅 Posiciones Clave del Año '+yr+'</h3>'+ann+'</div>';
+  var el=document.getElementById('solarRes');
+  el.style.display='block';el.innerHTML=h;
+}
+
+// ============================================================
+// PRESUPUESTO
+// ============================================================
+function setPStep(n){
+  presStep=n;
+  for(var i=1;i<=4;i++){
+    var ps=document.getElementById('ps'+i);
+    var sp=document.getElementById('sp'+i);
+    if(!ps||!sp)continue;
+    ps.classList.remove('active','done');sp.classList.remove('active');
+    if(i<n)ps.classList.add('done');
+    else if(i===n){ps.classList.add('active');sp.classList.add('active');}
+  }
+}
+function getMOF(r){
+  if(['Arica y Parinacota','Tarapacá','Antofagasta','Atacama'].indexOf(r)>-1)return 'n';
+  if(['Aysen','Magallanes'].indexOf(r)>-1)return 'a';
+  if(r==='Metropolitana')return 'r';
+  return 's';
+}
+function calcPres(){
+  var r=document.getElementById('pr_reg').value;
+  var m2=parseFloat(document.getElementById('pr_m2').value)||0;
+  var std=document.getElementById('pr_std').value;
+  var ft={nueva:1,ampliacion:.85,remodelacion:.70}[selTipo]||1;
+  var rc=COSTO_REGION[r]||COSTO_REGION['Metropolitana'];
+  var base=rc[std]||rc.medio;
+  var cmo=base*m2*ft;
+  var hon=cmo*.07,perm=cmo*.03,imp=cmo*.05;
+  var total=cmo+hon+perm+imp;
+  var mof=getMOF(r);
+  var dias=Math.ceil(m2/4);
+  var moD=MO.map(function(o){var j=Math.round(o.b*o[mof]);var d=Math.ceil(dias*.7);return{o:o.o,j:j,d:d,t:j*d};});
+  var cur=[{f:'🇺🇸',n:'USD',r:.00105},{f:'🇪🇺',n:'EUR',r:.00095},{f:'🇦🇷',n:'ARS',r:1.05},{f:'🇧🇷',n:'BRL',r:.0055},{f:'🇲🇽',n:'MXN',r:.018},{f:'🇨🇴',n:'COP',r:4.2},{f:'🇵🇪',n:'PEN',r:.0039},{f:'🇧🇴',n:'BOB',r:.0073}];
+  return{r:r,m2:m2,std:std,tipo:selTipo,cmo:cmo,hon:hon,perm:perm,imp:imp,total:total,moD:moD,cur:cur};
+}
+function renderPres(){
+  var d=presData;
+  var tn={nueva:'Edificación Nueva',ampliacion:'Ampliación',remodelacion:'Remodelación'}[d.tipo]||d.tipo;
+  var sn={economico:'Económico',medio:'Estándar',alto:'Premium'}[d.std]||d.std;
+  var moR=d.moD.map(function(m){return '<div class="prr"><span style="color:rgba(255,255,255,.72);">'+m.o+'</span><span style="font-weight:700;color:#fff;">'+fmt(m.j)+'/día · ~'+m.d+'d = '+fmt(m.t)+'</span></div>';}).join('');
+  document.getElementById('presRes').innerHTML=
+    '<h3 style="color:var(--s);font-size:12px;margin-bottom:8px;">📋 '+tn+' — '+sn+'</h3>'+
+    '<div class="prr"><span style="color:rgba(255,255,255,.72);">🗺️ Región</span><span style="font-weight:700;color:#fff;">'+d.r+'</span></div>'+
+    '<div class="prr"><span style="color:rgba(255,255,255,.72);">📐 Superficie</span><span style="font-weight:700;color:#fff;">'+d.m2+' m²</span></div>'+
+    '<div class="prr"><span style="color:rgba(255,255,255,.72);">🔨 Mat.+MO</span><span style="font-weight:700;color:#fff;">'+fmt(d.cmo)+'</span></div>'+
+    '<div class="prr"><span style="color:rgba(255,255,255,.72);">👷 Honor. 7%</span><span style="font-weight:700;color:#fff;">'+fmt(d.hon)+'</span></div>'+
+    '<div class="prr"><span style="color:rgba(255,255,255,.72);">📄 Permisos 3%</span><span style="font-weight:700;color:#fff;">'+fmt(d.perm)+'</span></div>'+
+    '<div class="prr"><span style="color:rgba(255,255,255,.72);">🔧 Imprevistos 5%</span><span style="font-weight:700;color:#fff;">'+fmt(d.imp)+'</span></div>'+
+    '<div class="prt"><div class="ts">TOTAL ESTIMADO</div><div class="tm">'+fmt(d.total)+'</div><div class="ts">'+fmt(d.total/d.m2)+' / m²</div></div>'+
+    '<div style="margin-top:8px;font-size:10px;color:rgba(255,255,255,.68);margin-bottom:5px;">👷 Mano de obra:</div>'+moR;
+  document.getElementById('curGrid').innerHTML=d.cur.map(function(c){
+    var v=d.total*c.r;var fv=v>1000?Math.round(v).toLocaleString('es-CL'):v.toFixed(0);
+    return '<div class="curi"><div style="font-size:13px;">'+c.f+'</div><div style="font-size:9px;color:var(--gr);">'+c.n+'</div><div style="font-size:12px;font-weight:700;color:var(--p);">'+fv+'</div></div>';
+  }).join('');
+}
+
+// ============================================================
+// CHATBOT — BASE DE CONOCIMIENTO EXPANDIDA (offline)
+// ============================================================
+
+// ── BLOQUE 1: OGUC ART.4.1.10 COMPLETO ──────────────────────
+var KB_OGUC = {
+
+  general: '<b>📋 Art.4.1.10 OGUC — Reglamentación Térmica (vigente 28.11.2025)</b><br><br>'
+    +'Publicado en D.O. 27.05.2024. Obligatorio para obras nuevas con permiso desde 28.11.2025.<br>'
+    +'<b>Edificaciones afectas:</b> viviendas, educación, salud y hoteles en todas las regiones.<br><br>'
+    +'<b>Qué exige:</b><br>'
+    +'• <b>Tabla 1:</b> U máx. (W/m²K) y Rt mín. (m²K/W) para techo, muro perimetral, piso ventilado y puertas opacas, según zona A–I.<br>'
+    +'• <b>Tabla 2:</b> R100 mínimo del material aislante (resistencia térmica por 100 mm de espesor).<br>'
+    +'• <b>Tabla 3:</b> Porcentaje máximo de superficie vidriada por orientación y valor U máx. ventana/puerta vidriada.<br>'
+    +'• <b>Hermeticidad:</b> sello de juntas, marcos y penetraciones (NCh3308 y NCh3309).<br>'
+    +'• <b>Ventilación:</b> tasas mínimas según NCh3308 para evitar condensación.<br>'
+    +'• <b>Condensación:</b> verificación de punto de rocío en elementos de la envolvente.<br>'
+    +'• <b>Sobrecimientos:</b> aislación perimetral en pisos sobre terreno.<br><br>'
+    +'<b>Nuevo respecto a versión anterior:</b> incorpora puertas opacas, sobrecimiento, hermeticidad al aire y verificación de condensación intersticial.',
+
+  tabla1: '<b>📊 OGUC Tabla 1 — Valores U máx. y Rt mín. por Zona (W/m²K · m²K/W)</b><br><br>'
+    +'<table style="width:100%;font-size:10px;border-collapse:collapse;">'
+    +'<tr style="background:rgba(26,58,92,.2);"><th style="padding:3px;">Zona</th><th>Ciudad ref.</th><th>Techo U/Rt</th><th>Muro U/Rt</th><th>Piso U/Rt</th><th>Puerta U</th><th>Ventana U</th></tr>'
+    +'<tr><td><b>A</b></td><td>Arica/Iquique</td><td>0.47/2.13</td><td>1.70/0.59</td><td>0.86/1.16</td><td>3.00</td><td>4.20</td></tr>'
+    +'<tr style="background:rgba(255,255,255,.05);"><td><b>B</b></td><td>Putre/S.Pedro</td><td>0.28/3.57</td><td>0.60/1.67</td><td>0.50/2.00</td><td>2.00</td><td>2.60</td></tr>'
+    +'<tr><td><b>C</b></td><td>Antofagasta</td><td>0.47/2.13</td><td>1.70/0.59</td><td>0.70/1.43</td><td>3.00</td><td>4.20</td></tr>'
+    +'<tr style="background:rgba(255,255,255,.05);"><td><b>D</b></td><td>La Serena/Valpo</td><td>0.33/3.03</td><td>0.80/1.25</td><td>0.60/1.67</td><td>2.50</td><td>2.80</td></tr>'
+    +'<tr><td><b>E</b></td><td>Santiago/Talca</td><td>0.33/3.03</td><td>0.60/1.67</td><td>0.55/1.82</td><td>2.20</td><td>2.60</td></tr>'
+    +'<tr style="background:rgba(255,255,255,.05);"><td><b>F</b></td><td>Concepción/Temuco</td><td>0.28/3.57</td><td>0.45/2.22</td><td>0.45/2.22</td><td>2.00</td><td>2.30</td></tr>'
+    +'<tr><td><b>G</b></td><td>Valdivia/Pto.Montt</td><td>0.21/4.76</td><td>0.35/2.86</td><td>0.35/2.86</td><td>1.80</td><td>2.00</td></tr>'
+    +'<tr style="background:rgba(255,255,255,.05);"><td><b>H</b></td><td>Coyhaique</td><td>0.17/5.88</td><td>0.28/3.57</td><td>0.30/3.33</td><td>1.60</td><td>1.80</td></tr>'
+    +'<tr><td><b>I</b></td><td>Punta Arenas</td><td>0.14/7.14</td><td>0.22/4.55</td><td>0.25/4.00</td><td>1.40</td><td>1.60</td></tr>'
+    +'</table><br>U en W/m²K · Rt en m²K/W · Usa la Calculadora Envolvente para verificar automáticamente.',
+
+  tabla2: '<b>📋 OGUC Tabla 2 — R100 Mínimo del Aislante por Zona</b><br><br>'
+    +'El R100 es la resistencia térmica por cada 100 mm de espesor del aislante (m²K/W por 100mm).<br><br>'
+    +'• Zona A y C: R100 ≥ 1.00 m²K/W<br>'
+    +'• Zona B: R100 ≥ 1.50 m²K/W<br>'
+    +'• Zona D: R100 ≥ 1.50 m²K/W<br>'
+    +'• Zona E: R100 ≥ 1.80 m²K/W<br>'
+    +'• Zona F: R100 ≥ 2.00 m²K/W<br>'
+    +'• Zona G: R100 ≥ 2.50 m²K/W<br>'
+    +'• Zona H: R100 ≥ 3.00 m²K/W<br>'
+    +'• Zona I: R100 ≥ 3.50 m²K/W<br><br>'
+    +'<b>Ejemplos R100 de materiales:</b><br>'
+    +'EPS 20kg: R100=2.86 · Lana mineral: R100=2.94 · PIR: R100=4.35 · XPS: R100=2.94<br>'
+    +'<b>⚠️ La lana de vidrio 8kg (R100=2.38) NO cumple para zonas H e I.</b>',
+
+  tabla3: '<b>📋 OGUC Tabla 3 — Ventanas y Superficies Vidriadas</b><br><br>'
+    +'Porcentaje máximo de superficie vidriada respecto al muro de cada orientación:<br><br>'
+    +'<b>Zona A, C:</b> Norte 50% · Sur 30% · Este/Oeste 30%<br>'
+    +'<b>Zona B:</b> Norte 40% · Sur 20% · Este/Oeste 20%<br>'
+    +'<b>Zona D:</b> Norte 50% · Sur 35% · Este/Oeste 35%<br>'
+    +'<b>Zona E:</b> Norte 50% · Sur 35% · Este/Oeste 35%<br>'
+    +'<b>Zona F:</b> Norte 45% · Sur 25% · Este/Oeste 25%<br>'
+    +'<b>Zona G:</b> Norte 40% · Sur 20% · Este/Oeste 20%<br>'
+    +'<b>Zona H:</b> Norte 35% · Sur 15% · Este/Oeste 15%<br>'
+    +'<b>Zona I:</b> Norte 30% · Sur 10% · Este/Oeste 10%<br><br>'
+    +'<b>Regla general:</b> maximizar ventanas al norte (H.Sur) para ganancias solares pasivas en invierno.',
+
+  hermeticidad: '<b>🔒 Hermeticidad al Aire — OGUC / NCh3308 / NCh3309</b><br><br>'
+    +'La hermeticidad es nueva exigencia en OGUC 2025. Objetivo: reducir infiltraciones de aire no controladas.<br><br>'
+    +'<b>NCh3308:</b> Especificaciones de rendimiento para ventanas y puertas exteriores.<br>'
+    +'<b>NCh3309:</b> Ensayos de permeabilidad al aire en obra.<br><br>'
+    +'<b>Soluciones constructivas:</b><br>'
+    +'• Burletes de EPDM en marcos de ventanas y puertas<br>'
+    +'• Membrana cortaviento continua en tabiques (papel Kraft, policarbonato, OSB)<br>'
+    +'• Sello en penetraciones eléctricas y sanitarias<br>'
+    +'• Espuma de poliuretano en encuentros muro-viga<br>'
+    +'• En steel frame: barrera de vapor interior (polietileno 0.2mm)<br><br>'
+    +'Una casa con buena hermeticidad puede reducir hasta 30% la demanda de calefacción adicional.',
+
+  condensacion: '<b>💧 Condensación Intersticial — OGUC / NCh853</b><br><br>'
+    +'Exigencia nueva en OGUC Nov.2025. Se debe verificar que no haya condensación dentro de los elementos constructivos.<br><br>'
+    +'<b>Método de verificación (Glaser simplificado):</b><br>'
+    +'1. Determinar temperatura interior (20°C) y exterior (según zona)<br>'
+    +'2. Calcular temperatura en cada capa del muro<br>'
+    +'3. Comparar con temperatura de rocío según humedad relativa<br>'
+    +'4. Si T_capa < T_rocío → riesgo de condensación<br><br>'
+    +'<b>Soluciones:</b><br>'
+    +'• Barrera de vapor al interior (lado caliente)<br>'
+    +'• Aislación continua sin puentes térmicos<br>'
+    +'• Ventilación de cámara de aire en techos (mín. 5cm libre)<br>'
+    +'• En Zonas G, H, I: obligatorio verificar por memoria de cálculo.'
+};
+
+// ── BLOQUE 2: MATERIALES NCh853 COMPLETO ────────────────────
+var KB_MAT = {
+
+  general: '<b>🧱 NCh853 — Acondicionamiento Térmico de Edificios (materiales)</b><br><br>'
+    +'Norma de referencia para propiedades térmicas de materiales de construcción en Chile.<br>'
+    +'Complementa OGUC Art.4.1.10 y es base del cálculo U y Rt.<br><br>'
+    +'<b>Magnitudes clave:</b><br>'
+    +'• <b>λ (lambda):</b> conductividad térmica (W/mK) — propiedad intrínseca del material<br>'
+    +'• <b>R:</b> resistencia térmica (m²K/W) = espesor(m) ÷ λ<br>'
+    +'• <b>U:</b> transmitancia térmica (W/m²K) = 1 ÷ Rt total<br>'
+    +'• <b>Rt:</b> resistencia total = Rsi + ΣR capas + Rse<br><br>'
+    +'<b>Resistencias superficiales (NCh853):</b><br>'
+    +'• Rsi muro vertical: 0.13 m²K/W<br>'
+    +'• Rsi techo horizontal flujo ascendente: 0.10 m²K/W<br>'
+    +'• Rsi piso horizontal flujo descendente: 0.17 m²K/W<br>'
+    +'• Rse exterior (todas las posiciones): 0.04 m²K/W',
+
+  aislantes: '<b>🌡️ Materiales Aislantes — Valores λ Oficiales NCh853</b><br><br>'
+    +'<b>Lanas minerales:</b><br>'
+    +'• Lana de vidrio 8 kg/m³: λ=0.042 W/mK · R100=2.38<br>'
+    +'• Lana de vidrio 11 kg/m³: λ=0.040 W/mK · R100=2.50<br>'
+    +'• Lana de vidrio 14 kg/m³: λ=0.038 W/mK · R100=2.63<br>'
+    +'• Lana de roca/mineral 32 kg/m³: λ=0.034 W/mK · R100=2.94<br>'
+    +'• Lana de roca 40 kg/m³: λ=0.033 W/mK · R100=3.03<br><br>'
+    +'<b>Poliestirenos (EPS/XPS):</b><br>'
+    +'• EPS 10 kg/m³: λ=0.040 W/mK · R100=2.50<br>'
+    +'• EPS 15 kg/m³: λ=0.037 W/mK · R100=2.70<br>'
+    +'• EPS 20 kg/m³: λ=0.035 W/mK · R100=2.86<br>'
+    +'• XPS extruido: λ=0.034 W/mK · R100=2.94 (resistente humedad)<br><br>'
+    +'<b>Espumas rígidas (alta eficiencia):</b><br>'
+    +'• PUR (poliuretano proyectado): λ=0.025 W/mK · R100=4.00<br>'
+    +'• PIR (poliisocianurato): λ=0.023 W/mK · R100=4.35<br>'
+    +'• PUR planchas: λ=0.026 W/mK · R100=3.85<br><br>'
+    +'<b>Naturales:</b><br>'
+    +'• Celulosa reciclada proyectada: λ=0.040 W/mK<br>'
+    +'• Fibra de madera: λ=0.038–0.050 W/mK<br>'
+    +'• Lana de oveja: λ=0.035–0.040 W/mK',
+
+  estructurales: '<b>🏗️ Materiales Estructurales — Valores λ NCh853</b><br><br>'
+    +'<b>Hormigones:</b><br>'
+    +'• Hormigón armado G25/G30: λ=1.750 W/mK<br>'
+    +'• Hormigón liviano (árido liviano): λ=0.50–0.90 W/mK<br>'
+    +'• Hormigón celular: λ=0.12–0.20 W/mK<br><br>'
+    +'<b>Albañilerías:</b><br>'
+    +'• Ladrillo fiscal 140mm: λ=0.810 W/mK<br>'
+    +'• Ladrillo prensado macizo: λ=0.900 W/mK<br>'
+    +'• Bloque de hormigón hueco 190mm: λ=0.560 W/mK (valor equiv.)<br>'
+    +'• Bloque de hormigón macizo: λ=1.200 W/mK<br>'
+    +'• Adobe/tierra cruda: λ=0.650 W/mK<br><br>'
+    +'<b>Madera y derivados:</b><br>'
+    +'• Madera Pino Radiata: λ=0.120 W/mK<br>'
+    +'• OSB: λ=0.130 W/mK<br>'
+    +'• MDF: λ=0.130 W/mK<br>'
+    +'• Madera nativa dura (roble): λ=0.160 W/mK<br>'
+    +'• Contrachapado/plywood: λ=0.130 W/mK<br><br>'
+    +'<b>Revestimientos y terminaciones:</b><br>'
+    +'• Volcanita/yeso-cartón: λ=0.180 W/mK<br>'
+    +'• Fibrocemento/SmartPanel: λ=0.350 W/mK<br>'
+    +'• Mortero/estuco: λ=0.870 W/mK<br>'
+    +'• Zinc-alum / cubierta metálica: λ≈50 W/mK (despreciable)<br>'
+    +'• Teja arcilla: λ=0.810 W/mK<br>'
+    +'• Cerámico/porcelanato: λ=1.000 W/mK<br>'
+    +'• Piso flotante: λ=0.150 W/mK<br>'
+    +'• Vidrio simple: λ=1.000 W/mK',
+
+  ejemploMuro: '<b>🧮 Ejemplo Completo — Cálculo U Muro Zona F (Concepción)</b><br><br>'
+    +'<b>Composición:</b> Volcanita 10mm + Lana vidrio 14kg 80mm + Tabique 2×4" 90mm + Fibrocemento 8mm<br><br>'
+    +'<b>Paso a paso NCh853:</b><br>'
+    +'• Rsi (muro vertical) = 0.13<br>'
+    +'• Volcanita 10mm: R = 0.010 ÷ 0.180 = 0.056<br>'
+    +'• Lana vidrio 80mm: R = 0.080 ÷ 0.038 = 2.105<br>'
+    +'• Tabique madera 90mm: R = 0.090 ÷ 0.120 = 0.750<br>'
+    +'• Fibrocemento 8mm: R = 0.008 ÷ 0.350 = 0.023<br>'
+    +'• Rse = 0.04<br>'
+    +'• <b>Rt = 0.13+0.056+2.105+0.750+0.023+0.04 = 3.104 m²K/W</b><br>'
+    +'• <b>U = 1÷3.104 = 0.322 W/m²K</b><br><br>'
+    +'Zona F exige U≤0.45 W/m²K → <b>✅ CUMPLE con margen de 0.128</b><br><br>'
+    +'<i>Usa la Calculadora Envolvente para verificar tu solución automáticamente.</i>',
+
+  puentesTerm: '<b>🌡️ Puentes Térmicos — Puntos Críticos en la Envolvente</b><br><br>'
+    +'Un puente térmico es una zona donde el flujo de calor es mayor que en el resto del elemento.<br><br>'
+    +'<b>Tipos más comunes en Chile:</b><br>'
+    +'• Pilares de hormigón en muro de ladrillo (λ hormigón >> λ ladrillo)<br>'
+    +'• Vigas de borde en losa de hormigón<br>'
+    +'• Estructura de acero en tabique metalcon<br>'
+    +'• Marcos de aluminio sin RPT en ventanas<br>'
+    +'• Encuentro muro-piso-sobrecimiento<br><br>'
+    +'<b>Soluciones:</b><br>'
+    +'• Aislación continua exterior (EIFS/ETICS) que envuelve toda la estructura<br>'
+    +'• RPT (Rotura de Puente Térmico) en marcos de aluminio<br>'
+    +'• Remate de losa con aislación perimetral<br>'
+    +'• Steel frame: usar tornillos de baja conductividad, aislación exterior<br><br>'
+    +'Los puentes térmicos pueden reducir hasta 30% la eficiencia del aislante en zonas H e I.'
+};
+
+// ── BLOQUE 3: CEV COMPLETO ───────────────────────────────────
+var KB_CEV = {
+
+  general: '<b>⚡ CEV — Calificación Energética de Viviendas (Ley 21.305)</b><br><br>'
+    +'<b>¿Qué es?</b> Sistema oficial de etiquetado energético para viviendas en Chile, obligatorio para viviendas nuevas desde octubre 2025.<br><br>'
+    +'<b>Fundamento legal:</b> Ley 21.305 de Eficiencia Energética (2021) y DS N°6 MINVU 2023.<br><br>'
+    +'<b>Objetivo:</b> Reducir 30% la demanda de calefacción residencial al 2030 como parte del compromiso climático de Chile.<br><br>'
+    +'<b>¿Quién la realiza?</b> Evaluadores Energéticos acreditados por el Ministerio de Energía y MINVU. Deben ser arquitectos o ingenieros certificados.<br><br>'
+    +'<b>¿Cuándo es obligatoria?</b><br>'
+    +'• Viviendas nuevas con solicitud de permiso desde octubre 2025<br>'
+    +'• Viviendas usadas en transacción inmobiliaria (voluntaria desde 2021, obligatoria próximamente)<br>'
+    +'• Proyectos públicos SERVIU y subsidios habitacionales',
+
+  escala: '<b>📊 CEV — Escala de Calificación A+ a G</b><br><br>'
+    +'La calificación se expresa en letras según la Demanda Energética Total (DET) en kWh/m²·año:<br><br>'
+    +'• <b style="color:#1a7a1a;">A+</b>: DET ≤ 20 kWh/m²·año — Edificio de energía casi nula<br>'
+    +'• <b style="color:#27ae60;">A</b>: DET ≤ 35 kWh/m²·año — Muy alta eficiencia<br>'
+    +'• <b style="color:#52be80;">B</b>: DET ≤ 55 kWh/m²·año — Alta eficiencia<br>'
+    +'• <b style="color:#f4d03f;">C</b>: DET ≤ 80 kWh/m²·año — Eficiencia media<br>'
+    +'• <b style="color:#e67e22;">D</b>: DET ≤ 110 kWh/m²·año — Por debajo del promedio<br>'
+    +'• <b style="color:#e74c3c;">E</b>: DET ≤ 150 kWh/m²·año — Baja eficiencia<br>'
+    +'• <b style="color:#c0392b;">F</b>: DET ≤ 200 kWh/m²·año — Muy baja eficiencia<br>'
+    +'• <b style="color:#7b241c;">G</b>: DET &gt; 200 kWh/m²·año — Pésima eficiencia<br><br>'
+    +'<b>Meta mínima exigida para nuevas:</b> calificación C o superior según zona.<br>'
+    +'<b>Meta subsidios MINVU (DS49):</b> mínimo calificación B.',
+
+  evalua: '<b>🔍 CEV — ¿Qué evalúa exactamente?</b><br><br>'
+    +'La CEV calcula la Demanda Energética Total (DET) que incluye:<br><br>'
+    +'<b>1. Demanda de Calefacción (DC):</b> energía para mantener 20°C interior en invierno.<br>'
+    +'Depende de: envolvente térmica, infiltraciones, ganancias solares, zona climática.<br><br>'
+    +'<b>2. Demanda de Enfriamiento (DE):</b> energía para refrigeración en verano (solo zonas A,C,D,E).<br><br>'
+    +'<b>3. Demanda de Agua Caliente Sanitaria (DACS):</b> energía para ACS según número de personas y zona.<br><br>'
+    +'<b>4. Demanda de Iluminación (DIL):</b> consumo eléctrico en zonas de uso habitacional.<br><br>'
+    +'<b>5. Aporte Solar Activo (ASA):</b> descuento por paneles solares térmicos o fotovoltaicos.<br><br>'
+    +'<b>Fórmula DET:</b> DET = DC + DE + DACS + DIL − ASA (kWh/m²·año)',
+
+  proceso: '<b>📝 CEV — Proceso Paso a Paso</b><br><br>'
+    +'<b>Paso 1 — Levantamiento:</b><br>'
+    +'El evaluador recopila planos, memorias de cálculo, fichas técnicas de materiales y equipos.<br><br>'
+    +'<b>Paso 2 — Modelación:</b><br>'
+    +'Se ingresa el proyecto al software oficial CEV (disponible en energiaabierta.cl).<br>'
+    +'Se modelan: geometría, orientación, zona climática, materiales de envolvente, ventanas, infiltraciones y equipos.<br><br>'
+    +'<b>Paso 3 — Cálculo DET:</b><br>'
+    +'El software calcula la demanda energética anual según metodología MINVU/Ministerio Energía.<br><br>'
+    +'<b>Paso 4 — Certificado:</b><br>'
+    +'El evaluador emite el certificado CEV con la letra de calificación, que se registra en el Registro de Evaluadores.<br><br>'
+    +'<b>Paso 5 — Permiso DOM:</b><br>'
+    +'El certificado CEV se adjunta a la solicitud de Permiso de Edificación en la DOM.<br><br>'
+    +'<b>Costo orientativo:</b> $150.000–$350.000 CLP para vivienda hasta 150 m².',
+
+  mejorar: '<b>💡 CEV — Cómo Mejorar la Calificación</b><br><br>'
+    +'Estrategias ordenadas de mayor a menor impacto:<br><br>'
+    +'<b>Envolvente (mayor impacto):</b><br>'
+    +'• Aumentar espesor aislación techo (80→120mm lana mineral = subir 1 letra)<br>'
+    +'• Reemplazar ventana simple por termopanel (ahorro 15–25% DC)<br>'
+    +'• Mejorar U muro con aislación continua exterior<br>'
+    +'• Sellar puentes térmicos en pilares y vigas de borde<br><br>'
+    +'<b>Orientación y diseño:</b><br>'
+    +'• Maximizar ventanas al norte (H.Sur) para ganancias solares pasivas<br>'
+    +'• Aleros calculados para sombrear en verano, dejar pasar sol en invierno<br>'
+    +'• Masa térmica (losa de hormigón expuesta) para inercia térmica<br><br>'
+    +'<b>Sistemas activos:</b><br>'
+    +'• Panel solar térmico para ACS (descuenta 30–50% DACS)<br>'
+    +'• Bomba de calor para calefacción (COP ≥ 3.0)<br>'
+    +'• Paneles fotovoltaicos (descuenta DIL y parte DC)<br><br>'
+    +'<b>Hermeticidad:</b><br>'
+    +'• Barrera de vapor + membrana cortaviento puede subir 0.5–1 letra'
+};
+
+// ── BLOQUE 4: NCh433 SÍSMICA COMPLETO ───────────────────────
+var KB_SISMICA = {
+
+  general: '<b>🏗️ NCh433 — Diseño Sísmico de Edificios (actualización 2009)</b><br><br>'
+    +'Norma chilena obligatoria para el diseño estructural de todas las edificaciones.<br>'
+    +'Complementada por: NCh430 (hormigón armado), NCh1198 (madera), NCh2369 (industrial), NCh3171 (fotovoltaico).<br><br>'
+    +'<b>Principios básicos:</b><br>'
+    +'• Estructura debe resistir sismos frecuentes sin daño<br>'
+    +'• Resistir sismos moderados con daño reparable<br>'
+    +'• No colapsar ante sismos severos (proteger vidas)<br><br>'
+    +'<b>Actualizaciones post-27F (2010):</b><br>'
+    +'• DS N°60 (2011): actualiza NCh430 con mayor ductilidad en muros<br>'
+    +'• DS N°61 (2011): actualiza NCh433 con nuevas aceleraciones de diseño<br>'
+    +'• Mayor exigencia en densidad de muros para edificios habitacionales',
+
+  zonas: '<b>🗺️ Zonas Sísmicas Chile — NCh433</b><br><br>'
+    +'Chile tiene 3 zonas sísmicas según aceleración efectiva (A0):<br><br>'
+    +'<b>Zona 1</b> — Menor peligro (A0 = 0.20g):<br>'
+    +'• Regiones de Los Ríos, Los Lagos, Aysén, Magallanes<br><br>'
+    +'<b>Zona 2</b> — Peligro moderado (A0 = 0.30g):<br>'
+    +'• Regiones: Arica, Tarapacá, Antofagasta, Atacama, Coquimbo, Valparaíso, Metropolitana, OHiggins, Maule, Ñuble, Biobío, Araucanía<br><br>'
+    +'<b>Zona 3</b> — Mayor peligro (A0 = 0.40g):<br>'
+    +'• Costa de las regiones de Arica a Biobío (zona subducción)<br><br>'
+    +'<b>⚠️ Chile es uno de los países con mayor actividad sísmica del mundo (subducción Placa de Nazca).</b>',
+
+  suelos: '<b>🪨 Clasificación de Suelos — NCh433</b><br><br>'
+    +'El tipo de suelo amplifica o amortigua las ondas sísmicas:<br><br>'
+    +'• <b>Tipo A:</b> Roca o suelo muy rígido (Vs > 900 m/s) — menor amplificación<br>'
+    +'• <b>Tipo B:</b> Roca blanda o suelo muy denso (360 < Vs ≤ 900 m/s)<br>'
+    +'• <b>Tipo C:</b> Suelo denso o duro (180 < Vs ≤ 360 m/s) — <b>más común en Chile</b><br>'
+    +'• <b>Tipo D:</b> Suelo blando (Vs ≤ 180 m/s) — mayor amplificación<br>'
+    +'• <b>Tipo E:</b> Relleno artificial o suelo muy blando — altísima amplificación<br><br>'
+    +'<b>Impacto en diseño:</b> Un edificio en suelo E Zona 2 puede tener aceleraciones similares a suelo A Zona 3.<br>'
+    +'El estudio de mecánica de suelos (EMS) es obligatorio para edificios de más de 3 pisos.',
+
+  sistemas: '<b>🏢 Sistemas Estructurales Sísmicos en Chile</b><br><br>'
+    +'<b>Hormigón Armado (NCh430):</b><br>'
+    +'• Muros estructurales: sistema predominante en edificios > 4 pisos<br>'
+    +'• Densidad mínima de muros: 0.5–1.5% según zona y altura<br>'
+    +'• Post 27F: mayor ductilidad, más estribos en extremos de muros<br><br>'
+    +'<b>Albañilería Estructural (NCh1928):</b><br>'
+    +'• Ladrillo y bloque de hormigón para 1–3 pisos<br>'
+    +'• Requiere cadenas de hormigón en coronaciones y pisos<br>'
+    +'• Densidad mínima de muros: 1% en zona 2 y 3<br><br>'
+    +'<b>Madera (NCh1198):</b><br>'
+    +'• Plataforma frame (tabiquería con OSB o contrachapado)<br>'
+    +'• Excelente comportamiento sísmico por peso liviano y alta ductilidad<br>'
+    +'• Para 1–3 pisos en Chile<br><br>'
+    +'<b>Steel Frame / Metalcon:</b><br>'
+    +'• Perfiles de acero liviano con arriostramiento<br>'
+    +'• Similar al plataforma de madera, crecimiento en Chile<br>'
+    +'• Requiere rigidización con OSB, fibrocemento o arriostre diagonal',
+
+  diseno: '<b>📐 Proceso de Diseño Sísmico — NCh433</b><br><br>'
+    +'<b>1. Clasificación:</b> Definir uso (habitacional, industrial, esencial), zona sísmica y tipo de suelo.<br><br>'
+    +'<b>2. Espectro de diseño:</b> Se obtiene el espectro elástico de aceleración según zona y suelo.<br><br>'
+    +'<b>3. Modelo estructural:</b> Modelo matemático 3D con rigideces reales de los elementos.<br><br>'
+    +'<b>4. Análisis:</b> Estático equivalente (edificios regulares ≤ 5 pisos) o modal espectral (edificios altos o irregulares).<br><br>'
+    +'<b>5. Verificaciones:</b><br>'
+    +'• Derivas de piso: δ/h ≤ 0.002 (hormigón) · ≤ 0.003 (acero/madera)<br>'
+    +'• Resistencia de elementos a flexión, corte y carga axial<br>'
+    +'• Efectos de torsión en plantas irregulares<br><br>'
+    +'<b>6. Detalles constructivos:</b> Empalmes, confinamiento, anclajes según NCh430/NCh1198.',
+
+  normasCompl: '<b>📚 Normas Complementarias al Diseño Sísmico</b><br><br>'
+    +'• <b>NCh430:</b> Hormigón armado — requisitos de diseño (actualizada DS60/2011)<br>'
+    +'• <b>NCh170:</b> Hormigón — especificación de materiales y fabricación<br>'
+    +'• <b>NCh204:</b> Acero — barras de refuerzo<br>'
+    +'• <b>NCh1198:</b> Madera — construcción en madera<br>'
+    +'• <b>NCh1928:</b> Albañilería armada<br>'
+    +'• <b>NCh2369:</b> Diseño sísmico de estructuras e instalaciones industriales<br>'
+    +'• <b>NCh2745:</b> Análisis y diseño de edificios con aislación sísmica<br>'
+    +'• <b>NCh3171:</b> Instalaciones solares fotovoltaicas (diseño sísmico de soportes)<br>'
+    +'• <b>DS N°60 (2011):</b> Actualización NCh430 post 27F<br>'
+    +'• <b>DS N°61 (2011):</b> Actualización NCh433 post 27F'
+};
+
+// ── BLOQUE 5: BIOCLIMÁTICA Y COLOR ──────────────────────────
+var KB_EXTRA = {
+
+  bioclimatica: '<b>🌿 Diseño Bioclimático — Principios para Chile</b><br><br>'
+    +'<b>Orientación (principio fundamental en H.Sur):</b><br>'
+    +'• Fachada principal al norte para captar sol de invierno (sol bajo)<br>'
+    +'• Ventanas sur: mínimas (pérdida calor sin ganancia solar)<br>'
+    +'• Este/Oeste: control con vegetación caduca o aleros laterales<br><br>'
+    +'<b>Masa térmica:</b><br>'
+    +'• Losa de hormigón expuesta, muros de ladrillo, piedra o adobe<br>'
+    +'• Acumula calor diurno y lo libera en la noche<br>'
+    +'• Efecto: temperatura interior más estable (±2–3°C vs ±8–10°C sin masa)<br><br>'
+    +'<b>Aleros (protección solar):</b><br>'
+    +'• Fórmula: prof.alero = altura_ventana ÷ tan(ángulo_sol_verano)<br>'
+    +'• Usa la Calculadora Solar GPS de esta app para calcular automáticamente<br><br>'
+    +'<b>Ventilación natural:</b><br>'
+    +'• Ventilación cruzada: aberturas en fachadas opuestas<br>'
+    +'• Efecto chimenea: apertura alta + baja para extracción por termosifón<br>'
+    +'• En Chile: especialmente útil en zonas D y E (Santiago) para refrescar verano<br><br>'
+    +'<b>Vegetación:</b><br>'
+    +'• Árboles caducos al norte: sombra en verano, paso de luz en invierno<br>'
+    +'• Plantas perennes al sur y poniente: cortaviento natural<br><br>'
+    +'<b>Resultado esperado:</b> reducción 30–50% demanda calefacción/refrigeración, mejor CEV.',
+
+  color: '<b>🎨 Psicología del Color — Diseño de Interiores</b><br><br>'
+    +'<b>Colores y sus efectos:</b><br>'
+    +'• 🔵 <b>Azul:</b> calma, confianza, concentración → dormitorios, estudios, baños<br>'
+    +'• 🟢 <b>Verde:</b> equilibrio, naturaleza, descanso → salas de estar, dormitorios<br>'
+    +'• 🟡 <b>Amarillo:</b> energía, optimismo, creatividad → cocinas, comedores, pasillos<br>'
+    +'• 🔴 <b>Rojo:</b> pasión, apetito, alerta → solo acentos, nunca paredes enteras<br>'
+    +'• ⚪ <b>Blanco:</b> amplitud, limpieza, base universal → cualquier espacio<br>'
+    +'• 🟤 <b>Tonos tierra:</b> calidez, arraigo → dormitorios, zonas de descanso<br>'
+    +'• ⚫ <b>Gris:</b> sofisticación, neutralidad → espacios modernos con acentos<br>'
+    +'• 🟣 <b>Violeta/lavanda:</b> creatividad, espiritualidad → estudios, meditación<br><br>'
+    +'<b>Regla 60-30-10:</b><br>'
+    +'• 60%: color principal (paredes, muebles grandes)<br>'
+    +'• 30%: color secundario (cortinas, sillas, alfombra)<br>'
+    +'• 10%: color acento (cojines, lámparas, cuadros)<br><br>'
+    +'<b>Temperatura de luz LED (Kelvin):</b><br>'
+    +'• 2700K: cálido → dormitorios, living (relax)<br>'
+    +'• 3000K: blanco cálido → cocina, baño (actividad)<br>'
+    +'• 4000K: blanco neutro → oficinas, estudios (concentración)<br>'
+    +'• 5000–6500K: luz día → talleres, comercio (máxima visibilidad)',
+
+  accesibilidad: '<b>♿ Accesibilidad Universal — OGUC Art.4.1.7</b><br><br>'
+    +'<b>Obligatoria en:</b> edificios de uso público, edificios de departamentos, áreas comunes.<br><br>'
+    +'<b>Dimensiones mínimas OGUC:</b><br>'
+    +'• Ancho pasillo accesible: ≥ 1.10 m (óptimo 1.50 m)<br>'
+    +'• Ancho puerta accesible: ≥ 0.90 m (mano libre ≥ 0.80 m)<br>'
+    +'• Radio de giro silla de ruedas: ∅ 1.50 m libre<br>'
+    +'• Rampa pendiente máx.: 8% (12% en rampa corta < 3m)<br>'
+    +'• Escalera: huella ≥ 28 cm, contrahuella ≤ 18 cm<br><br>'
+    +'<b>Norma de referencia:</b> NCh1928, Ley 20.422 (igualdad de oportunidades).',
+
+  incendio: '<b>🔥 Protección contra Incendio — OGUC Art.4.3 / NCh1537</b><br><br>'
+    +'<b>Clasificación de riesgo (OGUC):</b><br>'
+    +'• R1: Bajo riesgo (viviendas, oficinas)<br>'
+    +'• R2: Moderado (locales comerciales, colegios)<br>'
+    +'• R3: Alto (bodegas, industriales)<br><br>'
+    +'<b>Exigencias básicas:</b><br>'
+    +'• Resistencia al fuego (RF) de elementos estructurales: 60–120 minutos según altura y uso<br>'
+    +'• Distancia entre edificios o muros cortafuego<br>'
+    +'• Escaleras de evacuación: ancho mínimo, señalización, puertas RF<br>'
+    +'• Detectores de humo: obligatorios en viviendas nuevas (Ley 21.247)<br>'
+    +'• Red húmeda/seca en edificios > 5 pisos<br><br>'
+    +'<b>Materiales:</b> Revestimientos clase B2 mínimo en circulaciones; clase A en subterráneos.'
+};
+
+// ── MOTOR DE RESPUESTAS ──────────────────────────────────────
+function getBotR(msg){
+  var t = msg.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')  // quita tildes para matching
+    .toLowerCase();
+
+  // ── OGUC ──
+  if(/tabla\s*1|u\s*max|rt\s*min|transmitancia\s*max/.test(t)) return KB_OGUC.tabla1;
+  if(/tabla\s*2|r100|minimo\s*aislante/.test(t)) return KB_OGUC.tabla2;
+  if(/tabla\s*3|porcentaje.*vidri|vidriado.*orient|ventana.*orient|orient.*ventana/.test(t)) return KB_OGUC.tabla3;
+  if(/hermet|infiltra|cortaviento|burlet|aire/.test(t)) return KB_OGUC.hermeticidad;
+  if(/condensac|rocio|glaser|vapor|humedad.*muro/.test(t)) return KB_OGUC.condensacion;
+  if(/oguc|4\.1\.10|reglament|termic.*norm|norma.*termic/.test(t)) return KB_OGUC.general;
+
+  // ── MATERIALES ──
+  if(/lambda|conductivid|valor.*λ|λ.*valor|propied.*termic/.test(t)) return KB_MAT.aislantes;
+  if(/lana.*vidrio|lana.*mineral|eps|xps|pir|pur|poliuretano|poliestireno|aislante/.test(t)) return KB_MAT.aislantes;
+  if(/hormigon|ladrillo|bloque|madera|osb|volcanit|fibrocemento|mortero|material.*estr/.test(t)) return KB_MAT.estructurales;
+  if(/puente.*termic|termic.*puente|pilar.*muro|viga.*borde|eifs|etics/.test(t)) return KB_MAT.puentesTerm;
+  if(/ejemplo.*muro|calculo.*muro|muro.*ejemplo|paso.*paso.*u/.test(t)) return KB_MAT.ejemploMuro;
+  if(/nch.*853|853|calculo.*u|formula.*u|resistencia.*termica|como.*calculo.*u/.test(t)) return KB_MAT.general;
+
+  // ── CEV ──
+  if(/escala.*cev|letra.*cev|a\+|calificacion.*letra|det.*kw/.test(t)) return KB_CEV.escala;
+  if(/que.*evalua.*cev|evalua.*cev|demanda.*energetica|det|calefacc.*cev|acs|agua.*caliente.*cev/.test(t)) return KB_CEV.evalua;
+  if(/proceso.*cev|paso.*cev|como.*obtener.*cev|tramite.*cev|software.*cev/.test(t)) return KB_CEV.proceso;
+  if(/mejorar.*cev|subir.*cev|mejor.*calificac|como.*lograr.*letra/.test(t)) return KB_CEV.mejorar;
+  if(/cev|21305|calificac.*energ|etiqueta.*energ|certific.*energ/.test(t)) return KB_CEV.general;
+
+  // ── SÍSMICA ──
+  if(/zona.*sismic|sismic.*zona|a0|aceleracion.*diseño/.test(t)) return KB_SISMICA.zonas;
+  if(/tipo.*suelo|suelo.*tipo|vs.*suelo|amplifica.*suelo/.test(t)) return KB_SISMICA.suelos;
+  if(/sistema.*estructural|muro.*hormigon|steel.*frame|albanileria.*sism|madera.*sism/.test(t)) return KB_SISMICA.sistemas;
+  if(/proceso.*diseño.*sism|como.*diseñar.*sism|deriva.*piso|modal.*espectral/.test(t)) return KB_SISMICA.diseno;
+  if(/nch.*430|ds.*60|ds.*61|norma.*complement.*sism/.test(t)) return KB_SISMICA.normasCompl;
+  if(/sism|nch.*433|terremoto|sismo|27f|subduccion/.test(t)) return KB_SISMICA.general;
+
+  // ── ZONAS TÉRMICAS ──
+  if(/zona.*a\b|zona.*arica|zona.*desierto/.test(t)) return '<b>Zona A — Árida Norte</b><br>Ciudades: Arica, Iquique, Alto Hospicio.<br><br>Techo: U≤0.47 Rt≥2.13 · Muro: U≤1.70 Rt≥0.59 · Piso: U≤0.86 Rt≥1.16 · Puerta: U≤3.00 · Ventana: U≤4.20<br><br>Zona con menor exigencia térmica. Clima árido y cálido. El foco es protección solar, no calefacción.';
+  if(/zona.*b\b|zona.*altiplano|putre|san pedro/.test(t)) return '<b>Zona B — Altiplánica</b><br>Ciudades: Putre, San Pedro de Atacama, Colchane.<br><br>Techo: U≤0.28 Rt≥3.57 · Muro: U≤0.60 Rt≥1.67 · Piso: U≤0.50 Rt≥2.00 · Puerta: U≤2.00 · Ventana: U≤2.60<br><br>Alta exigencia por altitud (>3000msnm). Grandes oscilaciones térmicas día/noche. Requiere aislación reforzada.';
+  if(/zona.*c\b|zona.*antofagasta|calama/.test(t)) return '<b>Zona C — Semiárida</b><br>Ciudades: Antofagasta, Calama, Tocopilla.<br><br>Techo: U≤0.47 Rt≥2.13 · Muro: U≤1.70 Rt≥0.59 · Piso: U≤0.70 Rt≥1.43 · Puerta: U≤3.00 · Ventana: U≤4.20<br><br>Similar a Zona A pero con mayor variación estacional. Noches frías en invierno.';
+  if(/zona.*d\b|zona.*la serena|valparaiso|coquimbo/.test(t)) return '<b>Zona D — Mediterránea Norte</b><br>Ciudades: La Serena, Coquimbo, Valparaíso, Viña del Mar.<br><br>Techo: U≤0.33 Rt≥3.03 · Muro: U≤0.80 Rt≥1.25 · Piso: U≤0.60 Rt≥1.67 · Puerta: U≤2.50 · Ventana: U≤2.80<br><br>Clima mediterráneo suave. Se requiere termopanel doble y aislación moderada.';
+  if(/zona.*e\b|zona.*santiago|zona.*central|talca/.test(t)) return '<b>Zona E — Mediterránea Interior</b><br>Ciudades: Santiago, Rancagua, San Fernando, Talca.<br><br>Techo: U≤0.33 Rt≥3.03 · Muro: U≤0.60 Rt≥1.67 · Piso: U≤0.55 Rt≥1.82 · Puerta: U≤2.20 · Ventana: U≤2.60<br><br>Mayor exigencia que la costa. Inviernos fríos con heladas frecuentes. Requiere lana mineral 80mm mínimo en muros.';
+  if(/zona.*f\b|zona.*concepcion|temuco|biobio/.test(t)) return '<b>Zona F — Templada Húmeda</b><br>Ciudades: Concepción, Temuco, Chillán, Los Ángeles.<br><br>Techo: U≤0.28 Rt≥3.57 · Muro: U≤0.45 Rt≥2.22 · Piso: U≤0.45 Rt≥2.22 · Puerta: U≤2.00 · Ventana: U≤2.30<br><br>Alta humedad y lluvia. Importante verificar condensación. Lana mineral 80mm + barrera de vapor recomendada.';
+  if(/zona.*g\b|zona.*valdivia|puerto montt/.test(t)) return '<b>Zona G — Oceánica Sur</b><br>Ciudades: Valdivia, Osorno, Puerto Montt, Castro.<br><br>Techo: U≤0.21 Rt≥4.76 · Muro: U≤0.35 Rt≥2.86 · Piso: U≤0.35 Rt≥2.86 · Puerta: U≤1.80 · Ventana: U≤2.00<br><br>Clima lluvioso y frío. Requiere lana mineral 100mm+ o XPS/PIR. Barrera de vapor obligatoria.';
+  if(/zona.*h\b|zona.*coyhaique|aysen/.test(t)) return '<b>Zona H — Austral</b><br>Ciudades: Coyhaique, Cochrane, Chile Chico.<br><br>Techo: U≤0.17 Rt≥5.88 · Muro: U≤0.28 Rt≥3.57 · Piso: U≤0.30 Rt≥3.33 · Puerta: U≤1.60 · Ventana: U≤1.80<br><br>Inviernos muy rigurosos. PIR/PUR en techo (60mm), lana mineral 100mm+ en muros. Termopanel triple en ventanas.';
+  if(/zona.*i\b|zona.*magallanes|punta arenas|subpolar/.test(t)) return '<b>Zona I — Subpolar (más exigente)</b><br>Ciudades: Punta Arenas, Puerto Natales, Porvenir.<br><br>Techo: U≤0.14 Rt≥7.14 · Muro: U≤0.22 Rt≥4.55 · Piso: U≤0.25 Rt≥4.00 · Puerta: U≤1.40 · Ventana: U≤1.60<br><br>La zona más exigente de Chile. Requiere PIR/PUR 80mm+ en techo, lana mineral 120mm+ en muros, termopanel triple y hermeticidad total.';
+  if(/zona|nch.*1079|zonas.*term|zona.*climat/.test(t)) return KB_OGUC.tabla1;
+
+  // ── BIOCLIMÁTICA / COLOR / EXTRAS ──
+  if(/bioclim|pasivo|orientac|inercia|masa.*termic|alero/.test(t)) return KB_EXTRA.bioclimatica;
+  if(/color|psicolog|paleta|interior|kelvin|led.*luz|luz.*led/.test(t)) return KB_EXTRA.color;
+  if(/accesib|discapac|silla.*ruedas|rampa|oguc.*4\.1\.7/.test(t)) return KB_EXTRA.accesibilidad;
+  if(/incendio|fuego|rf\s*\d|detector.*humo|evacuac/.test(t)) return KB_EXTRA.incendio;
+
+  // ── RESPUESTA GENÉRICA ──
+  return 'Consulta sobre <em>"'+msg+'"</em>.<br><br>'
+    +'Puedo responder sobre:<br>'
+    +'📋 <b>OGUC Art.4.1.10</b>: Tablas 1, 2 y 3 · Hermeticidad · Condensación<br>'
+    +'🧱 <b>NCh853 Materiales</b>: λ aislantes y estructurales · Puentes térmicos · Cálculo U<br>'
+    +'⚡ <b>CEV Ley 21.305</b>: Escala A+→G · Qué evalúa · Proceso · Cómo mejorar<br>'
+    +'🏗️ <b>NCh433 Sísmica</b>: Zonas sísmicas · Tipos de suelo · Sistemas estructurales<br>'
+    +'🌿 <b>Bioclimática</b>: Orientación · Masa térmica · Aleros · Ventilación<br>'
+    +'🎨 <b>Color e Interiores</b>: Psicología del color · Temperatura LED<br><br>'
+    +'Escribe tu consulta específica o usa los accesos rápidos ↑';
+}
+function addMsg(txt,type){
+  var a=document.getElementById('cArea');
+  var t=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+  a.innerHTML+=type==='bot'
+    ?'<div class="mb"><div class="bav">🤖</div><div><div class="bb">'+txt+'</div><div class="mt">Consulta IA · '+t+'</div></div></div>'
+    :'<div class="mu"><div><div class="bu">'+txt+'</div><div class="mtr">'+t+'</div></div></div>';
+  a.scrollTop=a.scrollHeight;
+}
+function sendMsg(){
+  var i=document.getElementById('cInp');
+  var txt=i.value.trim();if(!txt)return;
+  addMsg(txt,'user');i.value='';
+  var a=document.getElementById('cArea');
+  var tid='ty_'+Date.now();
+  a.innerHTML+='<div class="mb" id="'+tid+'"><div class="bav">🤖</div><div class="bb"><div class="tyd"><span></span><span></span><span></span></div></div></div>';
+  a.scrollTop=a.scrollHeight;
+  setTimeout(function(){var e=document.getElementById(tid);if(e)e.remove();addMsg(getBotR(txt),'bot');},700+Math.random()*500);
+}
+
+// ============================================================
+// PAGOS / MODAL
+// ============================================================
+function showSuccess(wa,nombre,planDesc,rut,email,tel){
+  var pass=genPass16();
+  var user=genUser(nombre||'user');
+  var monto=activePlan==='anual'?89900:9990;
+  USERS[user]={pass:pass,plan:activePlan,active:true,nombre:nombre||'',tel:tel||wa||'',email:email||'',rut:rut||'',pagos:[{fecha:new Date().toLocaleDateString('es-CL'),hora:new Date().toLocaleTimeString('es-CL'),monto:monto,plan:planDesc,metodo:'WebPay/Transfer',boleta:'B-'+Date.now(),estado:'Pagado'}]};
+  curWA=wa||'';
+  document.getElementById('sucUser').textContent=user;
+  document.getElementById('authCode').textContent=pass;
+  document.getElementById('authPlan').textContent=planDesc||'Plan Mensual · 30 días';
+  document.getElementById('sucDesc').textContent='¡Tu acceso está listo!';
+  document.getElementById('sucModal').classList.add('show');
+}
+function confirmarWA(){
+  var pass=document.getElementById('authCode').textContent;
+  var user=document.getElementById('sucUser').textContent;
+  var num=curWA.replace(/\D/g,'');if(!num||num.length<8)num='56900000000';
+  var msg=encodeURIComponent('🏗️ *Sa&Se Spa*\n\nUsuario: *'+user+'*\nContraseña: *'+pass+'*\n\n⚠️ Guarda esta contraseña.\n\nGracias por elegirnos 🇨🇱');
+  window.open('https://wa.me/'+num+'?text='+msg,'_blank');
+}
+function contactarS(s){
+  var msg=encodeURIComponent('Hola Sa&Se Spa 👋\n\nQuiero cotizar: *'+s+'*\n\nNombre: \nRegión: \nDescripción: \n\nGracias 🙏');
+  window.open('https://wa.me/56900000000?text='+msg,'_blank');
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function renderAdmin(){
+  document.getElementById('admMatList').innerHTML=MATERIALES.map(function(m,i){
+    return '<div class="mer">'+
+      '<div class="rh"><span>'+m.nombre+'</span><button class="dl" onclick="MATERIALES.splice('+i+',1);renderAdmin();">✕</button></div>'+
+      '<div class="row3">'+
+        '<div class="fg"><label>Nombre</label><input value="'+m.nombre+'" onchange="MATERIALES['+i+'].nombre=this.value"></div>'+
+        '<div class="fg"><label>λ (W/mK)</label><input type="number" step="0.001" value="'+m.lambda+'" onchange="MATERIALES['+i+'].lambda=parseFloat(this.value)"></div>'+
+        '<div class="fg"><label>Esp.(mm)</label><input type="number" value="'+m.esp+'" onchange="MATERIALES['+i+'].esp=parseInt(this.value)"></div>'+
+      '</div></div>';
+  }).join('');
+  document.getElementById('admServList').innerHTML=SERVICIOS.map(function(s,i){
+    return '<div class="mer">'+
+      '<div class="row2">'+
+        '<div class="fg"><label>Servicio</label><input value="'+s.nombre+'" onchange="SERVICIOS['+i+'].nombre=this.value"></div>'+
+        '<div class="fg"><label>Precio</label><input value="'+s.precio+'" onchange="SERVICIOS['+i+'].precio=this.value"></div>'+
+      '</div>'+
+      '<div class="fg"><label>Detalle</label><input value="'+s.detalle+'" onchange="SERVICIOS['+i+'].detalle=this.value"></div>'+
+    '</div>';
+  }).join('');
+  document.getElementById('adm_banco').value=BANCO.banco;
+  document.getElementById('adm_tipo').value=BANCO.tipo;
+  document.getElementById('adm_cuenta').value=BANCO.cuenta;
+  document.getElementById('adm_rut').value=BANCO.rut;
+  document.getElementById('adm_razon').value=BANCO.razon;
+  document.getElementById('adm_email').value=BANCO.email;
+  document.getElementById('adm_swift').value=BANCO.swift;
+  document.getElementById('adm_cusd').value=BANCO.cuentaUSD;
+  document.getElementById('adm_empresa').value=BANCO.empresa;
+  document.getElementById('adm_rutEmp').value=BANCO.rutEmp;
+  document.getElementById('adm_giro').value=BANCO.giro;
+  document.getElementById('adm_dir').value=BANCO.dir;
+  var ukeys=Object.keys(USERS).filter(function(u){return u!=='alejsep';});
+  document.getElementById('admUsersList').innerHTML=ukeys.length===0
+    ?'<div style="text-align:center;color:var(--gr);padding:14px;font-size:12px;">Sin usuarios registrados</div>'
+    :ukeys.map(function(u){
+      var ud=USERS[u];
+      return '<div class="mer">'+
+        '<div class="rh"><span>👤 '+u+'</span><button class="dl" onclick="delete USERS[\''+u+'\'];renderAdmin();">✕</button></div>'+
+        '<div class="row2">'+
+          '<div class="fg"><label>Nombre</label><input value="'+(ud.nombre||'')+'" onchange="USERS[\''+u+'\'].nombre=this.value"></div>'+
+          '<div class="fg"><label>RUT</label><input value="'+(ud.rut||'')+'" onchange="USERS[\''+u+'\'].rut=this.value"></div>'+
+        '</div>'+
+        '<div class="row2">'+
+          '<div class="fg"><label>Email</label><input value="'+(ud.email||'')+'" onchange="USERS[\''+u+'\'].email=this.value"></div>'+
+          '<div class="fg"><label>Teléfono</label><input value="'+(ud.tel||'')+'" onchange="USERS[\''+u+'\'].tel=this.value"></div>'+
+        '</div>'+
+        '<div class="row3">'+
+          '<div class="fg"><label>Plan</label><input value="'+ud.plan+'" onchange="USERS[\''+u+'\'].plan=this.value"></div>'+
+          '<div class="fg"><label>Contraseña</label><input value="'+ud.pass+'" onchange="USERS[\''+u+'\'].pass=this.value"></div>'+
+          '<div class="fg"><label>Activo</label><select onchange="USERS[\''+u+'\'].active=(this.value===\'si\')">'+
+            '<option value="si" '+(ud.active?'selected':'')+'>Sí</option>'+
+            '<option value="no" '+(!ud.active?'selected':'')+'>No</option>'+
+          '</select></div>'+
+        '</div>'+
+        (ud.pagos&&ud.pagos.length?'<div style="font-size:10px;color:var(--gr);padding:4px 0;">Pago: '+ud.pagos[0].fecha+' · '+fmt(ud.pagos[0].monto)+' · '+ud.pagos[0].plan+'</div>':'');
+    }).join('');
+}
+
+// ============================================================
+// REPORTES — FUNCIÓN CORREGIDA
+// ============================================================
+function printRepUsers(){
+  var ukeys=Object.keys(USERS).filter(function(u){return u!=='alejsep';});
+  var rows=ukeys.map(function(u){
+    var d=USERS[u];
+    var pagos=d.pagos&&d.pagos.length?d.pagos.map(function(p){return p.fecha+' '+fmt(p.monto);}).join(' / '):'—';
+    return '<tr><td>'+u+'</td><td>'+(d.nombre||'—')+'</td><td>'+(d.rut||'—')+'</td><td>'+(d.email||'—')+'</td><td>'+(d.tel||'—')+'</td><td>'+d.plan+'</td><td>'+(d.active?'Activo':'Inactivo')+'</td><td>'+pagos+'</td></tr>';
+  }).join('');
+  var txt='Usuario\tNombre\tRUT\tEmail\tTeléfono\tPlan\tEstado\tPagos\n'+
+    ukeys.map(function(u){
+      var d=USERS[u];
+      var pg=d.pagos&&d.pagos.length?d.pagos.map(function(p){return p.fecha+' '+p.monto;}).join(';'):'';
+      return [u,(d.nombre||''),(d.rut||''),(d.email||''),(d.tel||''),d.plan,(d.active?'Activo':'Inactivo'),pg].join('\t');
+    }).join('\n');
+
+  var estilos='<style>body{font-family:Arial,sans-serif;margin:18px;font-size:11px;}h1{color:#1a3a5c;font-size:16px;}h2{color:#1a3a5c;font-size:13px;margin-top:14px;}table{width:100%;border-collapse:collapse;margin-top:8px;}th{background:#1a3a5c;color:#fff;padding:6px 8px;text-align:left;font-size:10px;}td{padding:5px 8px;border-bottom:1px solid #e0e0e0;}tr:nth-child(even) td{background:#f5f8fc;}.hdr{display:flex;justify-content:space-between;border-bottom:2px solid #1a3a5c;padding-bottom:9px;margin-bottom:12px;}.txt{background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:10px;font-family:monospace;font-size:10px;white-space:pre;overflow-x:auto;margin-top:8px;}@media print{.np{display:none;}}</style>';
+
+var cabecera=’<div class="hdr"><div><b style="font-size:16px;color:#1a3a5c;">Sa&Se Spa</b><br><span style="font-size:10px;color:#666;">’+BANCO.rutEmp+’ · ‘+BANCO.giro+’</span></div>’+
+‘<div style="text-align:right;"><b style="font-size:13px;">REPORTE USUARIOS</b><br><span style="font-size:10px;color:#666;">’+new Date().toLocaleString(‘es-CL’)+’</span></div></div>’;
+
+var tabla=’<h2>Usuarios con datos de pago</h2>’+
+‘<table><tr><th>Usuario</th><th>Nombre</th><th>RUT</th><th>Email</th><th>Teléfono</th><th>Plan</th><th>Estado</th><th>Pagos</th></tr>’+rows+’</table>’;
+
+var textoCsv=’<h2>Formato texto (para Excel)</h2><div class="txt">’+txt.replace(/&/g,’&’).replace(/</g,’<’)+’</div>’;
+
+var boton=’<div class="np" style="margin-top:14px;"><button onclick="window.print()" style="background:#1a3a5c;color:#fff;border:none;padding:9px 22px;border-radius:7px;cursor:pointer;font-size:12px;">🖨️ Imprimir</button></div>’;
+
+var w=window.open(’’,’_blank’,‘width=900,height=680’);
+w.document.write(’<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Reporte Usuarios</title>’+estilos+’</head><body>’+cabecera+tabla+textoCsv+boton+’</body></html>’);
+w.document.close();
+}
+
+function printRepSII(){
+var yr=new Date().getFullYear();
+var ukeys=Object.keys(USERS).filter(function(u){return u!==‘alejsep’;});
+var totalN=0,totalV=0,totalB=0;
+var rows=[];
+ukeys.forEach(function(u){
+var d=USERS[u];
+if(d.pagos&&d.pagos.length){
+d.pagos.forEach(function(p){
+var bruto=parseInt(p.monto)||0;
+var neto=Math.round(bruto/1.19);
+var iva=bruto-neto;
+totalN+=neto;totalV+=iva;totalB+=bruto;
+rows.push(’<tr><td>’+p.fecha+’</td><td>’+(p.boleta||’—’)+’</td><td>’+(d.nombre||u)+’</td><td>’+(d.rut||’—’)+’</td><td>’+(d.email||’—’)+’</td><td>’+p.plan+’</td><td>’+(p.metodo||’—’)+’</td>’+
+‘<td style="text-align:right;">$’+neto.toLocaleString(‘es-CL’)+’</td><td style="text-align:right;">$’+iva.toLocaleString(‘es-CL’)+’</td><td style="text-align:right;font-weight:700;">$’+bruto.toLocaleString(‘es-CL’)+’</td></tr>’);
+});
+}
+});
+var txtRows=ukeys.map(function(u){
+var d=USERS[u];
+if(!d.pagos||!d.pagos.length)return ‘’;
+return d.pagos.map(function(p){
+var bruto=parseInt(p.monto)||0,neto=Math.round(bruto/1.19),iva=bruto-neto;
+return [p.fecha,(p.boleta||’’),(d.nombre||u),(d.rut||’’),(d.email||’’),p.plan,(p.metodo||’’),neto,iva,bruto].join(’\t’);
+}).join(’\n’);
+}).filter(Boolean).join(’\n’);
+
+var estilos=’<style>body{font-family:Arial,sans-serif;margin:18px;font-size:11px;}h2{color:#1a3a5c;font-size:13px;margin-top:14px;}table{width:100%;border-collapse:collapse;margin-top:8px;}th{background:#1a3a5c;color:#fff;padding:5px 7px;text-align:left;font-size:10px;}td{padding:4px 7px;border-bottom:1px solid #e0e0e0;font-size:10px;}tr:nth-child(even) td{background:#f5f8fc;}.tot td{background:#e8f0e8;font-weight:700;border-top:2px solid #1a3a5c;}.hdr{display:flex;justify-content:space-between;border-bottom:2px solid #1a3a5c;padding-bottom:9px;margin-bottom:12px;}.sii{background:#fff8e1;border:1px solid #f0c040;border-radius:5px;padding:10px;margin:10px 0;font-size:10px;}.txt{background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:10px;font-family:monospace;font-size:10px;white-space:pre;overflow-x:auto;margin-top:8px;}@media print{.np{display:none;}}</style>’;
+
+var cabecera=’<div class="hdr"><div><b style="font-size:16px;color:#1a3a5c;">Sa&Se Spa</b><br><span style="font-size:10px;color:#666;">RUT: ‘+BANCO.rutEmp+’ · ‘+BANCO.giro+’<br>’+BANCO.dir+’</span></div>’+
+‘<div style="text-align:right;"><b style="font-size:13px;">REPORTE TRIBUTARIO SII</b><br><span style="font-size:10px;color:#666;">Año ‘+yr+’ · ‘+new Date().toLocaleString(‘es-CL’)+’</span></div></div>’;
+
+var infoSii=’<div class="sii"><b>⚠️ Información Tributaria SII Chile</b><br>’+
+‘Contribuyente: ‘+BANCO.empresa+’ · RUT: ‘+BANCO.rutEmp+’<br>’+
+‘Giro: ‘+BANCO.giro+’ · Régimen: Renta Efectiva / Primera Categoría<br>’+
+‘IVA 19%: monto neto = bruto ÷ 1.19 · F29: declarar IVA mensual en sii.cl · F22: declarar renta anual</div>’;
+
+var tabla=’<h2>Detalle de Ingresos por Suscripciones</h2>’+
+‘<table><tr><th>Fecha</th><th>N° Boleta</th><th>Cliente</th><th>RUT</th><th>Email</th><th>Plan</th><th>Método</th><th>Neto $</th><th>IVA 19% $</th><th>Total $</th></tr>’+
+rows.join(’’)+
+‘<tr class="tot"><td colspan="7">TOTALES</td><td style="text-align:right;">$’+totalN.toLocaleString(‘es-CL’)+’</td><td style="text-align:right;">$’+totalV.toLocaleString(‘es-CL’)+’</td><td style="text-align:right;">$’+totalB.toLocaleString(‘es-CL’)+’</td></tr></table>’;
+
+var textoCsv=’<h2>Formato texto exportable a Excel</h2>’+
+‘<div class="txt">Fecha\tBoleta\tNombre\tRUT\tEmail\tPlan\tMétodo\tNeto\tIVA\tTotal\n’+
+txtRows.replace(/&/g,’&’).replace(/</g,’<’)+
+‘\n\nTOTALES\t\t\t\t\t\t\t’+totalN+’\t’+totalV+’\t’+totalB+’</div>’;
+
+var pie=’<div style="font-size:10px;color:#888;margin-top:14px;border-top:1px solid #ddd;padding-top:7px;">Reporte interno Sa&Se Spa · Validar siempre con contador y sii.cl</div>’;
+
+var boton=’<div class="np" style="margin-top:10px;"><button onclick="window.print()" style="background:#1a3a5c;color:#fff;border:none;padding:9px 22px;border-radius:7px;cursor:pointer;font-size:12px;">🖨️ Imprimir / PDF</button></div>’;
+
+var w=window.open(’’,’_blank’,‘width=1000,height=720’);
+w.document.write(’<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Reporte SII</title>’+estilos+’</head><body>’+cabecera+infoSii+tabla+textoCsv+pie+boton+’</body></html>’);
+w.document.close();
+}
+
+// ============================================================
+// ACTUALIZAR DATOS BANCARIOS EN PANTALLA
+// ============================================================
+function actualizarBancoPantalla(){
+var m={‘disp_banco’:‘banco’,‘disp_tipo’:‘tipo’,‘disp_cuenta’:‘cuenta’,‘disp_rut’:‘rut’,‘disp_razon’:‘razon’,‘disp_email’:‘email’,‘disp_swift’:‘swift’,‘disp_cusd’:‘cuentaUSD’,‘disp_benef’:‘empresa’};
+Object.keys(m).forEach(function(id){
+var el=document.getElementById(id);
+if(el)el.textContent=BANCO[m[id]]||el.textContent;
+});
+}
+
+// ============================================================
+// EVENTOS
+// ============================================================
+document.addEventListener(‘DOMContentLoaded’,function(){
+renderZonePicker();
+initVentanas();
+var now=new Date();
+document.getElementById(‘sol_fecha’).value=now.getFullYear()+’-’+(now.getMonth()+1<10?‘0’:’’)+(now.getMonth()+1)+’-’+(now.getDate()<10?‘0’:’’)+now.getDate();
+
+setTimeout(function(){
+addMsg(’¡Hola! Soy <b>Consulta IA</b> de Sa&Se Spa 🏗️<br><br>Base de conocimiento offline · Normativa chilena vigente:<br><br>📋 <b>OGUC Art.4.1.10</b>: Tablas 1-2-3 · Hermeticidad · Condensación<br>🧱 <b>NCh853</b>: λ de +30 materiales · Puentes térmicos · Cálculo U<br>⚡ <b>CEV Ley 21.305</b>: Escala A+→G · DET · Proceso · Cómo mejorar<br>🏗️ <b>NCh433 Sísmica</b>: Zonas · Suelos · Sistemas estructurales<br>🌿 Bioclimática · 🎨 Color e Interiores<br><br>Usa los accesos rápidos ↑ o escribe tu consulta 👇’,‘bot’);
+},80);
+
+document.getElementById(‘btnGoLogin’).addEventListener(‘click’,function(){go(‘login’);});
+document.getElementById(‘btnGoSub’).addEventListener(‘click’,function(){go(‘suscripcion’);});
+
+document.getElementById(‘btnDoLogin’).addEventListener(‘click’,function(){
+var u=document.getElementById(‘l_user’).value.trim();
+var p=document.getElementById(‘l_pass’).value;
+var err=document.getElementById(‘l_err’);
+if(doLogin(u,p)){
+err.style.display=‘none’;
+document.getElementById(‘l_pass’).value=’’;
+if(u===‘alejsep’){renderAdmin();go(‘admin’);}
+else go(‘menu’);
+}else{err.style.display=‘block’;}
+});
+document.getElementById(‘l_pass’).addEventListener(‘keydown’,function(e){if(e.key===‘Enter’)document.getElementById(‘btnDoLogin’).click();});
+document.getElementById(‘btnGoSub2’).addEventListener(‘click’,function(){go(‘suscripcion’);});
+document.getElementById(‘btnBackLand’).addEventListener(‘click’,function(){go(‘landing’);});
+
+var mm={‘m-env’:‘envolvente’,‘m-solar’:‘solar’,‘m-presup’:‘presupuesto’,‘m-chat’:‘consulta’,‘m-serv’:‘servicios’,‘m-sub’:‘suscripcion’,‘m-pagos’:‘pagos’};
+Object.keys(mm).forEach(function(id){
+var el=document.getElementById(id);
+if(el)el.addEventListener(‘click’,function(){go(mm[id]);});
+});
+document.getElementById(‘m-wa’).addEventListener(‘click’,function(){window.open(‘https://wa.me/56900000000?text=Hola%20Sa%26Se%20Spa’,’_blank’);});
+document.getElementById(‘btnLogout’).addEventListener(‘click’,function(){
+currentUser=null;
+var amc=document.getElementById(‘admin-mc’);if(amc)amc.remove();
+go(‘landing’);
+});
+
+document.querySelectorAll(’.bkb’).forEach(function(b){
+b.addEventListener(‘click’,function(){go(b.getAttribute(‘data-back’)||‘menu’);});
+});
+
+document.querySelectorAll(’.stab’).forEach(function(b){
+b.addEventListener(‘click’,function(){
+document.querySelectorAll(’.stab’).forEach(function(x){x.classList.remove(‘active’);});
+b.classList.add(‘active’);
+document.querySelectorAll(’.secp’).forEach(function(x){x.classList.remove(‘active’);});
+var p=document.getElementById(‘s-’+b.getAttribute(‘data-s’));if(p)p.classList.add(‘active’);
+});
+});
+document.getElementById(‘btnCalcEnv’).addEventListener(‘click’,calcEnvolvente);
+
+document.getElementById(‘btnGeo’).addEventListener(‘click’,function(){
+var c=document.getElementById(‘sol_ciudad’).value.trim();
+if(!c){toast(‘⚠️ Ingresa ciudad o dirección’);return;}
+geocode(c);
+});
+document.getElementById(‘sol_ciudad’).addEventListener(‘keydown’,function(e){if(e.key===‘Enter’)document.getElementById(‘btnGeo’).click();});
+document.getElementById(‘btnCalcSolar’).addEventListener(‘click’,function(){
+var lat=parseFloat(document.getElementById(‘sol_lat’).value);
+var lon=parseFloat(document.getElementById(‘sol_lon’).value);
+var f=document.getElementById(‘sol_fecha’).value;
+var h=document.getElementById(‘sol_hora’).value||‘12:00’;
+if(isNaN(lat)||isNaN(lon)){toast(‘⚠️ Ingresa o busca las coordenadas’);return;}
+if(!f){toast(‘⚠️ Selecciona una fecha’);return;}
+calcSolar(lat,lon,f,h);
+});
+document.getElementById(‘btnGPS’).addEventListener(‘click’,function(){
+if(!navigator.geolocation){toast(‘⚠️ GPS no disponible’);return;}
+toast(‘📍 Obteniendo ubicación…’);
+navigator.geolocation.getCurrentPosition(function(pos){
+document.getElementById(‘sol_lat’).value=pos.coords.latitude.toFixed(4);
+document.getElementById(‘sol_lon’).value=pos.coords.longitude.toFixed(4);
+document.getElementById(‘geoStatus’).textContent=’✅ GPS: ’+pos.coords.latitude.toFixed(4)+’°, ’+pos.coords.longitude.toFixed(4)+‘°’;
+var f=document.getElementById(‘sol_fecha’).value;
+calcSolar(pos.coords.latitude,pos.coords.longitude,f,document.getElementById(‘sol_hora’).value||‘12:00’);
+},function(){toast(‘⚠️ No se pudo obtener GPS. Ingresa manualmente.’);});
+});
+
+document.querySelectorAll(’.tipob’).forEach(function(b){
+b.addEventListener(‘click’,function(){
+document.querySelectorAll(’.tipob’).forEach(function(x){x.classList.remove(‘sel’);});
+b.classList.add(‘sel’);selTipo=b.getAttribute(‘data-tipo’);
+});
+});
+document.getElementById(‘btnPSp1’).addEventListener(‘click’,function(){
+var n=document.getElementById(‘pr_nom’).value.trim();
+var t=document.getElementById(‘pr_tel’).value.trim();
+var e=document.getElementById(‘pr_email’).value.trim();
+var o=document.getElementById(‘pr_obra’).value.trim();
+var r=document.getElementById(‘pr_reg’).value;
+if(!n||!t||!e||!o||!r){toast(‘⚠️ Completa todos los campos’);return;}
+presData={nombre:n,tel:t,email:e,obra:o};setPStep(2);
+});
+document.getElementById(‘btnPSp2b’).addEventListener(‘click’,function(){setPStep(1);});
+document.getElementById(‘btnPSp2’).addEventListener(‘click’,function(){
+var r=document.getElementById(‘pr_reg’).value;
+var m=parseFloat(document.getElementById(‘pr_m2’).value);
+if(!r){toast(‘⚠️ Selecciona la región’);return;}
+if(!m||m<1){toast(‘⚠️ Ingresa la superficie en m²’);return;}
+Object.assign(presData,calcPres());
+renderPres();setPStep(3);
+});
+document.getElementById(‘btnPSp3b’).addEventListener(‘click’,function(){setPStep(2);});
+document.getElementById(‘btnPSp3’).addEventListener(‘click’,function(){
+document.getElementById(‘pp_email’).value=presData.email||’’;
+document.getElementById(‘pp_nom’).value=presData.nombre||’’;
+setPStep(4);
+});
+document.getElementById(‘btnPSp4b’).addEventListener(‘click’,function(){setPStep(3);});
+document.getElementById(‘btnPagarPres’).addEventListener(‘click’,function(){
+var n=document.getElementById(‘pp_nom’).value.trim();
+var e=document.getElementById(‘pp_email’).value.trim();
+if(!n||!e){toast(‘⚠️ Completa nombre y email’);return;}
+showSuccess(presData.tel||’’,n,‘Presupuesto Online · $100.000 · 30 días’,’’,e,presData.tel||’’);
+});
+document.getElementById(‘btnWAPres’).addEventListener(‘click’,function(){
+var msg=encodeURIComponent(‘Hola Sa&Se Spa 👋\n\nQuiero pagar Presupuesto Online ($100.000).\n\nNombre: ‘+presData.nombre+’\nObra: ‘+(presData.obra||’—’)+’\nEmail: ‘+presData.email+’\n\nAdjunto comprobante 🙏’);
+window.open(‘https://wa.me/56900000000?text=’+msg,’_blank’);
+});
+
+document.getElementById(‘sendBtn’).addEventListener(‘click’,sendMsg);
+document.getElementById(‘cInp’).addEventListener(‘keydown’,function(e){if(e.key===‘Enter’&&!e.shiftKey){e.preventDefault();sendMsg();}});
+document.querySelectorAll(’.qqb’).forEach(function(b){b.addEventListener(‘click’,function(){document.getElementById(‘cInp’).value=b.getAttribute(‘data-q’);sendMsg();});});
+
+document.getElementById(‘srv1’).addEventListener(‘click’,function(){contactarS(‘Planimetría y Especialidades’);});
+document.getElementById(‘srv2’).addEventListener(‘click’,function(){contactarS(‘ITO - Inspección Técnica de Obras’);});
+document.getElementById(‘srv3’).addEventListener(‘click’,function(){contactarS(‘Evaluación Energética CEE’);});
+document.getElementById(‘srv4’).addEventListener(‘click’,function(){contactarS(‘Construcción de Edificaciones’);});
+
+document.querySelectorAll(’[data-plan]’).forEach(function(b){
+b.addEventListener(‘click’,function(){
+activePlan=b.getAttribute(‘data-plan’);
+document.getElementById(‘planDisplay’).textContent=activePlan===‘mensual’?‘Plan Mensual — $9.990/mes’:‘Plan Anual — $89.900/año’;
+go(‘pagos’);
+});
+});
+
+document.querySelectorAll(’.ptab’).forEach(function(b){
+b.addEventListener(‘click’,function(){
+document.querySelectorAll(’.ptab’).forEach(function(x){x.classList.remove(‘active’);});
+b.classList.add(‘active’);
+[‘wp’,‘tf’,‘usd’].forEach(function(id){var el=document.getElementById(‘tab-’+id);if(el)el.style.display=‘none’;});
+var t=document.getElementById(‘tab-’+b.getAttribute(‘data-tab’));if(t)t.style.display=‘block’;
+});
+});
+document.getElementById(‘btnWP’).addEventListener(‘click’,function(){
+var n=document.getElementById(‘wp_nom’).value.trim();
+var r=document.getElementById(‘wp_rut’).value.trim();
+var e=document.getElementById(‘wp_email’).value.trim();
+var w=document.getElementById(‘wp_wa’).value.trim();
+if(!n||!r||!e){toast(‘⚠️ Completa nombre, RUT y email’);return;}
+showSuccess(w,n,activePlan===‘mensual’?‘Plan Mensual · 30 días’:‘Plan Anual · 365 días’,r,e,w);
+});
+document.getElementById(‘btnNotif’).addEventListener(‘click’,function(){
+var plan=activePlan===‘mensual’?‘Mensual ($9.990 CLP)’:‘Anual ($89.900 CLP)’;
+var msg=encodeURIComponent(‘Hola Sa&Se Spa 👋\nQuiero pagar Plan ‘+plan+’.\nAdjunto comprobante.\nNombre: \nRUT: \n¿Envían usuario y contraseña? 🙏’);
+window.open(‘https://wa.me/56900000000?text=’+msg,’_blank’);
+});
+document.getElementById(‘btnUSD’).addEventListener(‘click’,function(){
+var n=document.getElementById(‘usd_nom’).value.trim();
+var e=document.getElementById(‘usd_email’).value.trim();
+var w=document.getElementById(‘usd_wa’).value.trim();
+if(!n||!e){toast(‘⚠️ Completa nombre y email’);return;}
+showSuccess(w,n,‘Plan USD Internacional’,’’,e,w);
+});
+
+var cpMap={‘cp_banco’:‘banco’,‘cp_tipo’:‘tipo’,‘cp_cuenta’:‘cuenta’,‘cp_rut’:‘rut’,‘cp_razon’:‘razon’,‘cp_email’:‘email’,‘cp_swift’:‘swift’,‘cp_cusd’:‘cuentaUSD’};
+Object.keys(cpMap).forEach(function(id){
+var el=document.getElementById(id);
+if(el)el.addEventListener(‘click’,function(){
+var txt=BANCO[cpMap[id]]||’’;
+if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast(’✓ Copiado: ’+txt);});
+else toast(’✓ ’+txt);
+});
+});
+
+document.getElementById(‘btnConfWA’).addEventListener(‘click’,confirmarWA);
+document.getElementById(‘btnCloseMod’).addEventListener(‘click’,function(){document.getElementById(‘sucModal’).classList.remove(‘show’);});
+
+document.getElementById(‘btnAdmGo’).addEventListener(‘click’,function(){go(‘menu’);});
+
+document.querySelectorAll(’.at’).forEach(function(b){
+b.addEventListener(‘click’,function(){
+document.querySelectorAll(’.at’).forEach(function(x){x.classList.remove(‘active’);});
+b.classList.add(‘active’);
+document.querySelectorAll(’.atp’).forEach(function(x){x.style.display=‘none’;});
+var p=document.getElementById(‘adm-’+b.getAttribute(‘data-atab’));if(p)p.style.display=‘block’;
+});
+});
+document.getElementById(‘btnAddMat’).addEventListener(‘click’,function(){
+MATERIALES.push({nombre:‘Nuevo material’,lambda:0.040,esp:50});
+renderAdmin();
+});
+document.getElementById(‘btnSaveMat’).addEventListener(‘click’,function(){toast(‘✅ Materiales guardados’);});
+document.getElementById(‘btnSaveServ’).addEventListener(‘click’,function(){toast(‘✅ Servicios guardados’);});
+document.getElementById(‘btnSaveBanco’).addEventListener(‘click’,function(){
+BANCO.banco=document.getElementById(‘adm_banco’).value;
+BANCO.tipo=document.getElementById(‘adm_tipo’).value;
+BANCO.cuenta=document.getElementById(‘adm_cuenta’).value;
+BANCO.rut=document.getElementById(‘adm_rut’).value;
+BANCO.razon=document.getElementById(‘adm_razon’).value;
+BANCO.email=document.getElementById(‘adm_email’).value;
+BANCO.swift=document.getElementById(‘adm_swift’).value;
+BANCO.cuentaUSD=document.getElementById(‘adm_cusd’).value;
+BANCO.empresa=document.getElementById(‘adm_empresa’).value;
+BANCO.rutEmp=document.getElementById(‘adm_rutEmp’).value;
+BANCO.giro=document.getElementById(‘adm_giro’).value;
+BANCO.dir=document.getElementById(‘adm_dir’).value;
+actualizarBancoPantalla();
+toast(‘✅ Datos bancarios actualizados en toda la app’);
+});
+document.getElementById(‘btnAddUser’).addEventListener(‘click’,function(){
+var u=prompt(‘Nombre de usuario (mín. 6 caracteres):’);
+if(!u||u.length<6){if(u!==null)toast(‘⚠️ Mínimo 6 caracteres’);return;}
+if(USERS[u]){toast(‘⚠️ Usuario ya existe’);return;}
+var nom=prompt(‘Nombre completo:’);
+var tel=prompt(‘Teléfono/WhatsApp:’);
+var email=prompt(‘Email:’);
+var rut=prompt(‘RUT:’);
+var plan=prompt(‘Plan (mensual/anual):’);
+var pass=genPass16();
+USERS[u]={pass:pass,plan:plan||‘mensual’,active:true,nombre:nom||’’,tel:tel||’’,email:email||’’,rut:rut||’’,pagos:[]};
+renderAdmin();
+toast(’✅ Usuario creado: ’+u);
+alert(‘Usuario: ‘+u+’\nContraseña: ‘+pass+’\n\nEnvía estos datos al cliente por WhatsApp.’);
+});
+document.getElementById(‘btnSaveUsers’).addEventListener(‘click’,function(){toast(‘✅ Usuarios guardados’);});
+document.getElementById(‘btnRepUsers’).addEventListener(‘click’,printRepUsers);
+document.getElementById(‘btnRepSII’).addEventListener(‘click’,printRepSII);
+
+go(‘landing’);
+});
+</script>
+
+</body>
+</html>
